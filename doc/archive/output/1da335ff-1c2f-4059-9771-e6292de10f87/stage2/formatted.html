@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>电子签章认证 Demo 优化对比说明</title>
+<meta name="docx-page-size" content="A4">
+<style>
+:root{
+  --color-ink:#141414;
+  --color-text:#2b2b2b;
+  --color-muted:#63686f;
+  --color-border:#d4d4d4;
+  --color-surface:#f4f4f3;
+  --color-paper:#ffffff;
+  --color-accent:#96560f;
+  --ff-heading:"Microsoft YaHei","微软雅黑",sans-serif;
+  --ff-body:"Microsoft YaHei","微软雅黑",sans-serif;
+  --fs-cover-title:34pt;
+  --fs-cover-kicker:12pt;
+  --fs-cover-sub:15pt;
+  --fs-h1:18pt;
+  --fs-h2:14pt;
+  --fs-body:12pt;
+  --fs-table:12pt;
+  --fs-footer:9pt;
+  --lh-cover-title:1.32;
+  --lh-body:1.75;
+  --lh-table:1.55;
+  --sp-none:0;
+  --sp-cover-top:4.4cm;
+  --sp-cover-gap:0.55cm;
+  --sp-cover-meta:2.3cm;
+  --sp-p:0.5em;
+  --sp-h1-before:2.2em;
+  --sp-h1-after:0.6em;
+  --sp-h1-pad:0.3em;
+  --sp-h2-before:1.7em;
+  --sp-h2-after:0.35em;
+  --sp-note-before:0.65em;
+  --sp-note-after:0.2em;
+  --sp-tbl-before:0.6em;
+  --sp-tbl-after:0.95em;
+  --sp-caption:0.5em;
+  --sp-cell-y:6pt;
+  --sp-cell-x:7pt;
+  --sp-toc-title-before:0.1cm;
+  --sp-toc-title-after:0.9em;
+  --sp-toc-item:0;
+  --border-w:1px;
+  --page-content-width:16.6cm;
+}
+@page{
+  size:A4;
+  margin:2.5cm 2.2cm 2.4cm 2.2cm;
+  @bottom-center{content:counter(page);font-family:var(--ff-body);font-size:var(--fs-footer);}
+}
+@page cover{
+  margin:2.5cm 2.2cm 2.4cm 2.2cm;
+  @bottom-center{content:none;}
+}
+section[role="cover"]{page:cover;}
+body{
+  max-width:var(--page-content-width);
+  margin-left:auto;
+  margin-right:auto;
+  font-family:var(--ff-body);
+  font-size:var(--fs-body);
+  color:var(--color-text);
+  line-height:var(--lh-body);
+  background-color:var(--color-paper);
+}
+/* 封面 */
+.cover-kicker{font-family:var(--ff-heading);font-size:var(--fs-cover-kicker);font-weight:700;color:var(--color-accent);letter-spacing:0.18em;text-align:center;text-indent:0;line-height:1.4;margin-top:var(--sp-cover-top);margin-bottom:var(--sp-cover-gap);}
+.cover-title{font-family:var(--ff-heading);font-size:var(--fs-cover-title);font-weight:700;color:var(--color-ink);letter-spacing:0.02em;text-align:center;text-indent:0;line-height:var(--lh-cover-title);margin-top:var(--sp-none);margin-bottom:var(--sp-cover-gap);}
+.cover-sub{font-family:var(--ff-heading);font-size:var(--fs-cover-sub);font-weight:400;color:var(--color-text);text-align:center;text-indent:0;line-height:1.6;margin-top:var(--sp-none);margin-bottom:var(--sp-cover-meta);}
+.cover-meta{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);text-align:center;text-indent:0;line-height:2;margin-top:var(--sp-none);margin-bottom:var(--sp-none);}
+/* 目录 */
+.toc-title{font-family:var(--ff-heading);font-size:var(--fs-h1);font-weight:700;color:var(--color-ink);text-align:left;text-indent:0;line-height:1.5;margin-top:var(--sp-toc-title-before);margin-bottom:var(--sp-toc-title-after);}
+.toc-list,.toc-list ol,.toc-list ul{list-style:none;}
+.toc-list{margin-top:var(--sp-none);margin-bottom:var(--sp-none);}
+.toc-list li{font-family:var(--ff-body);font-size:var(--fs-body);line-height:1.95;color:var(--color-text);text-align:left;margin-top:var(--sp-toc-item);margin-bottom:var(--sp-toc-item);}
+.toc-list a{color:var(--color-text);text-decoration:none;}
+.toc-list ol{margin-top:var(--sp-none);margin-bottom:var(--sp-toc-title-after);}
+/* 章节标题 */
+h1{font-family:var(--ff-heading);font-size:var(--fs-h1);font-weight:700;color:var(--color-ink);line-height:1.45;text-align:left;text-indent:0;margin-top:var(--sp-h1-before);margin-bottom:var(--sp-h1-after);padding-bottom:var(--sp-h1-pad);border-bottom:var(--border-w) solid var(--color-border);}
+h2{font-family:var(--ff-heading);font-size:var(--fs-h2);font-weight:700;color:var(--color-ink);line-height:1.5;text-align:left;text-indent:0;margin-top:var(--sp-h2-before);margin-bottom:var(--sp-h2-after);}
+.first-h1{margin-top:var(--sp-none);}
+/* 正文 */
+.p{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-text);line-height:var(--lh-body);text-align:justify;text-indent:2em;margin-top:var(--sp-none);margin-bottom:var(--sp-p);}
+.p.summary{border-left:3pt solid var(--color-accent);background-color:var(--color-surface);padding:8pt 10pt;text-indent:0;margin-top:var(--sp-tbl-before);margin-bottom:var(--sp-p);}
+ul.op{margin-top:var(--sp-none);margin-bottom:var(--sp-p);}
+ul.op li{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-text);line-height:1.72;text-align:left;margin-top:var(--sp-none);margin-bottom:0.25em;}
+.note{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);line-height:1.72;text-align:justify;text-indent:0;margin-top:var(--sp-note-before);margin-bottom:var(--sp-note-after);}
+/* 表格 */
+table.tbl{width:100%;border-collapse:collapse;margin-top:var(--sp-tbl-before);margin-bottom:var(--sp-tbl-after);font-family:var(--ff-body);font-size:var(--fs-table);line-height:var(--lh-table);color:var(--color-text);}
+table.tbl caption{font-family:var(--ff-heading);font-size:var(--fs-table);font-weight:700;color:var(--color-ink);text-align:center;text-indent:0;line-height:1.6;caption-side:top;margin-bottom:var(--sp-caption);}
+table.tbl th{background-color:var(--color-surface);font-family:var(--ff-body);font-size:var(--fs-table);font-weight:700;color:var(--color-ink);line-height:var(--lh-table);text-align:left;text-indent:0;padding:var(--sp-cell-y) var(--sp-cell-x);border:var(--border-w) solid var(--color-border);}
+table.tbl td{font-family:var(--ff-body);font-size:var(--fs-table);color:var(--color-text);line-height:var(--lh-table);text-align:left;text-indent:0;vertical-align:top;padding:var(--sp-cell-y) var(--sp-cell-x);border:var(--border-w) solid var(--color-border);}
+table.tbl td.k{font-weight:700;color:var(--color-ink);}
+table.tbl td.old{color:var(--color-muted);}
+</style>
+</head>
+<body>
+
+<section role="cover">
+<p class="cover-kicker">产品演示 · 版本对比说明</p>
+<p class="cover-title">电子签章认证 Demo 优化对比说明</p>
+<p class="cover-sub">最新版 vs 原版：AI 从「入口按钮」变成贯穿办理全流程的认证顾问</p>
+<p class="cover-meta">对比文件　ca-ai-auth-demo.html（原版）→ ca-ai-auth-demo-v2.html（最新版）</p>
+<p class="cover-meta">文档用途　内部汇报 · 供领导审阅</p>
+<p class="cover-meta">日期　2026 年 12 月 22 日</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+<p class="toc-title">目录</p>
+<ol class="toc-list">
+<li><a href="#section-1">一、结论摘要</a></li>
+<li><a href="#section-2">二、优化前后对比总览</a></li>
+<li><a href="#section-3">三、六项重点优化</a>
+<ol>
+<li><a href="#sub-3-1">（一）入口与方式推荐：让判断看得见依据</a></li>
+<li><a href="#sub-3-2">（二）从 OA 取数：一个按钮取回已有材料，取不到的高亮自备</a></li>
+<li><a href="#sub-3-3">（三）材料预审与授权委托书：逐项检查，不通过告诉你改法</a></li>
+<li><a href="#sub-3-4">（四）对公打款：按 CA 的实际规则来</a></li>
+<li><a href="#sub-3-5">（五）模拟陕西 CA 页：看着 AI 填完 11 项并提交到审核中</a></li>
+<li><a href="#sub-3-6">（六）AI 小助手：随时问，还能直接帮你切换办理</a></li>
+</ol>
+</li>
+<li><a href="#section-4">四、同时修正的问题与可信边界</a>
+<ol>
+<li><a href="#sub-4-1">（一）与原版相比的口径修正</a></li>
+<li><a href="#sub-4-2">（二）可信边界：不编造、不越权</a></li>
+</ol>
+</li>
+<li><a href="#section-5">五、验证情况与后续计划</a></li>
+<li><a href="#section-6">六、三分钟查看动线</a></li>
+</ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1 id="section-1" class="first-h1">一、结论摘要</h1>
+<p class="p">本说明对比同一个演示文件的两个版本：原版 ca-ai-auth-demo.html 与最新版 ca-ai-auth-demo-v2.html。两版演示的是同一件事——经办人陈晓明为众畅科技有限公司向陕西CA 申请高等级法人单位证书，覆盖经办人办理、法定代表人本人办理、境外单位三个场景。最新版保留了原版的主页面、两步进度条与三个演示场景，改动集中在把 AI 从「入口和文案」推进到每一个需要用户判断和动手的环节。</p>
+<p class="p">原版里，AI 出现在四处：CA 卡片角落的入口按钮、弹窗标题、一段「AI 分析结果」文字，以及上传材料时的「AI 正在识别」提示。选哪种办理方式、准备哪些材料、授权书怎么填、进入 CA 页面后填什么，仍靠用户自己判断和手工完成；「AI 分析结果」只给结论，不给依据。</p>
+<p class="p">最新版把 AI 放进了五个关键节点：</p>
+<ul class="op">
+<li><b>会判断</b>：先展示 3 次工具调用（查询登记、比对身份、匹配 CA 规则）的过程与结果，再给出推荐方式和两种方式的四维对比表；</li>
+<li><b>会取数</b>：预审页顶部一个「从 OA 获取已有信息」按钮，AI 通过 OA 的 MCP / Skill 取回营业执照、法定代表人档案、对公账户，取不到的高亮标注「需您自行准备」；</li>
+<li><b>会检查</b>：材料按清晰度、完整性、信息一致性、有效期逐项打勾，不通过时给出可执行的修复建议；</li>
+<li><b>会预填</b>：按官方模板预填授权书并生成 PDF；确认后的信息自动写入全屏模拟的陕西 CA 页（经办人路径 11 项），提交后呈现审核中状态；</li>
+<li><b>会答疑</b>：侧边小助手按页面给快捷问题，答案里可直接点「切换为经办人办理」「立即预填授权书」。</li>
+</ul>
+<p class="p summary executive-summary">一句话概括：原版演示的是「AI 能给出建议」，最新版演示的是「AI 陪用户把事办完，进入 CA 只确认、不返工」。体量上，脚本由 2.4 万字符、35 个函数增至 5.9 万字符、106 个函数，仍是单个 HTML 文件，无外部依赖，双击即可离线演示。</p>
+
+<h1 id="section-2">二、优化前后对比总览</h1>
+<p class="p">表 1 按用户从进入页面到提交审核的顺序，列出八个环节的前后差异；具体做法与数字见第三节。</p>
+<table class="tbl">
+<caption>表 1　优化前后对比总览</caption>
+<colgroup><col style="width:12%"><col style="width:33%"><col style="width:55%"></colgroup>
+<thead><tr><th>环节</th><th>原版</th><th>最新版</th></tr></thead>
+<tbody>
+<tr><td class="k">入口</td><td class="old">CA 卡片角落的「✦ AI认证顾问」按钮，点开才出现</td><td>主页面常驻「AI 认证顾问已就绪」引导条；办理全程右下角可展开 AI 小助手</td></tr>
+<tr><td class="k">方式推荐</td><td class="old">一段「AI 分析结果」文字，加两个选项按钮</td><td>3 次 Agent 工具调用过程可视化（含参数与返回）；字段标注来源；推荐依据 3 条 + 两种方式对比表</td></tr>
+<tr><td class="k">信息获取</td><td class="old">营业执照、法人信息、对公账户均需手工填写或上传</td><td>统一入口「✦ 从 OA 获取已有信息」：AI 经 OA MCP / Skill 调取；取不到的高亮「需您自行准备」</td></tr>
+<tr><td class="k">材料预审</td><td class="old">「识别中 → 通过 / 不一致」一句话</td><td>清晰度、完整性、信息一致性、有效期逐项打勾；不通过给出 AI 修复建议</td></tr>
+<tr><td class="k">授权委托书</td><td class="old">下载纯文本模板，手工填写</td><td>官方模板（20261202 版）+ AI 预填 + 在线预览 + 一键下载 A4 PDF</td></tr>
+<tr><td class="k">对公打款</td><td class="old">两种打款方式的文字说明</td><td>公司向 CA 打款无需填附言；CA 向公司打款可从 OA 带入公户（脱敏只读）</td></tr>
+<tr><td class="k">进入 CA</td><td class="old">抽屉内「申请人认证 → 单位认证 → 证书申请」三段示意，字段只读</td><td>全屏模拟陕西 CA 页：逐字段自动填入（经办人路径 11 项）、右侧 AI 写入进度、提交遮罩、审核中状态</td></tr>
+<tr><td class="k">答疑与兜底</td><td class="old">无</td><td>侧边小助手（可答也可直接执行）+ 进入 CA 前自检清单 + 两条 CA 科普问答（附来源）</td></tr>
+</tbody>
+</table>
+
+<h1 id="section-3">三、六项重点优化</h1>
+
+<h2 id="sub-3-1">（一）入口与方式推荐：让判断看得见依据</h2>
+<p class="p">原版点开 AI 认证顾问后，先是一段三行加载文字，随后直接给出信息卡和一段「AI 分析结果」，例如「我查到的法定代表人是王建国，当前操作人是陈晓明，两者不一致」。结论本身没错，但用户看不到依据，也不清楚为什么推荐「邀请法定代表人办理」。</p>
+<p class="p">最新版把这一步拆成可核查的过程：查询单位公开登记信息（biz_registry.search）、核对申请人与法定代表人（identity.compare）、匹配陕西CA 高等级认证要求（ca_rules.match），三条工具调用逐条显示调用参数与返回结果；信息卡为每个字段标注来源（用户填写 / 公开登记 / 登录信息），「与操作人一致 / 不一致」只挂在「法定代表人」一行，并单独列出「当前操作人」；推荐区给出 3 条依据和一张对比表，比较两种方式在「是否需要法人参与、所需材料、是否打款、预计用时」上的差别。遇到查不到的信息，新版选择明说而不是猜测：境外场景下单位注册代码一栏写的是「未查询到，请补充」，工具结果里也说明公开库未返回注册代码。</p>
+
+<h2 id="sub-3-2">（二）从 OA 取数：一个按钮取回已有材料，取不到的高亮自备</h2>
+<p class="p">原版的材料全部要用户自己找、自己传。最新版在每个预审页顶部放了一张统一卡片：AI 通过 OA 的 MCP / Skill 调取组织证照、人员档案和财务主数据，能取到的取回来，取不到的明确告诉用户为什么、需要自己准备什么。</p>
+<p class="p">卡片分两栏：左栏「OA 可自动获取」列出营业执照、法定代表人姓名 / 证件号 / 手机号（选择 CA 向公司打款时还包括公司对公收款账户）；右栏「需您自行准备」列出授权委托书等必须线下签章的材料。点击「✦ 从 OA 获取已有信息」后，逐条展示调用过程（连接 OA 开放能力、调取营业执照、调取法定代表人档案、匹配本次认证所需材料）；完成后对应材料组自动打上「已由 OA 获取」，并显示调取到的文件名与来源；需要自备的材料组整块高亮，右上角标「需您自行准备」，下方再列一份自备清单说明原因，例如「授权委托书——需法定代表人签字并加盖公章，OA 无签章原件」。境外单位是另一条规则：公开库和 OA 都没有该主体记录，工具调用如实返回「未找到」，三项材料全部高亮为自备，AI 不做任何带入。</p>
+
+<h2 id="sub-3-3">（三）材料预审与授权委托书：逐项检查，不通过告诉你改法</h2>
+<p class="p">原版预审只有两种结果：「AI 正在识别…」到「识别结果一致」或「法定代表人识别为刘伟，与登记信息不一致」。最新版把每项材料拆成四个检查维度逐条打勾：营业执照看清晰度、完整性、信息一致性、有效期；授权委托书看要素完整、签章、信息一致、有效期（落款日起 90 日历天）；境外注册证书另外检查语种识别。</p>
+<p class="p">不通过时不仅说明哪一项没过，还给出改法。例如营业执照「右下角反光，统一社会信用代码无法识别」，建议在光线均匀处平放重拍；授权书「非官方模板：缺少法定代表人证件号与落款日期，未检测到签章」，建议改用官方模板由 AI 预填。首次上传会模拟这类常见错误，按建议重传即可通过，演示时能完整走一遍「失败—修复—通过」。</p>
+<p class="p">授权委托书是改动最大的一项材料。原版下载的是纯文本模板，姓名、证件号、日期全靠手填。最新版改用官方《法定代表人授权委托书》（20261202 版，经办人办理、基础级与高等级通用）：法定代表人姓名与证件号从 OA 带入，经办人姓名与证件号由当前系统实名信息自动带入，用户不用填一个字；点「✦ AI 预填授权书」可在线预览，确认后点「下载授权书 PDF」得到按 A4 排版的 PDF 文件，打印签字盖章后回传即可。境外单位不适用法定代表人签署，自动切换为单位盖章版。</p>
+
+<h2 id="sub-3-4">（四）对公打款：按 CA 的实际规则来</h2>
+<p class="p">原版对打款的描述是两句提示：「提交后按页面显示的收款账户安排对公打款」「提交后请财务查询平台打款流水，并按页面提示回填金额及附言」。最新版按陕西 CA 页面的规则改写：选择「公司向 CA 打款」时，页面明确提示无需填写附言，进入 CA 后页面会展示平台对公收款账户、固定汇款备注「组织机构授权与认证」和汇款金额 ¥0.01，并提供「复制打款信息」按钮，减少财务填错导致到账无法匹配；选择「CA 向公司打款」时，需提供公司对公收款账户，可在页面手动填写，也可由 AI 从 OA 财务主数据带入，页面只展示脱敏后的账号。</p>
+
+<h2 id="sub-3-5">（五）模拟陕西 CA 页：看着 AI 填完 11 项并提交到审核中</h2>
+<p class="p">原版进入 CA 是在抽屉里换一段内容：「申请人认证（显示二维码 / 完成人脸认证）→ 单位认证信息（只读展示）→ 提交结果」，更像流程示意。最新版按陕西 CA 的页面截图做了全屏模拟页：顶栏、重要提示条、组织类型与办理方式摘要、六个组织类型页签、两张办理方式卡片（默认按用户刚才选择的路径选中，也可切换并自动重填）、填写组织信息、上传授权书、选择打款方式、提交 / 保存 / 退出。</p>
+<p class="p">点击「带入信息并前往 CA」后，用户不需要填写任何字段：右侧「AI 认证顾问」面板逐项打勾并计数，页面上的组织类型、办理方式、统一社会信用代码、法定代表人、经办人、授权书、打款账户依次被自动选中或逐字键入。以经办人办理、公司向 CA 打款为例共 11 项，全部完成后自动提交，遮罩提示「正在提交至陕西 CA」，随后进入审核中状态：授权书一栏显示「审核中 · 预计 1–3 个工作日」，打款一栏显示「等待贵司打款」，字段置灰，顶部按钮变为「刷新审核结果」。法定代表人本人办理路径共 7 项，页面不出现授权书和打款两张卡片，办理方式下方显示「审核中：正在核验法定代表人身份信息」。</p>
+
+<h2 id="sub-3-6">（六）AI 小助手：随时问，还能直接帮你切换办理</h2>
+<p class="p">原版没有提问入口。最新版在方式推荐页与各材料预审页的右下角放了「有疑问？问 AI 小助手」，展开为侧边小弹窗，不遮挡正文与主按钮，并按当前页面列出快捷问题：方式推荐页有「我不是法人，法人出差了」「我就是法定代表人」「授权书怎么填」「打款怎么操作」，经办人办理页有「哪些信息能从 OA 获取」「为什么授权书要自己准备」等。回答不只是文字：在方式推荐页说「法人出差了」，回答下方直接出现「切换为经办人办理」按钮；在经办人材料页问「授权书怎么填」，出现「立即预填授权书」按钮。</p>
+<p class="p">小助手的快捷问题前两条固定为「介绍下陕西CA」「为什么要CA认证」。前者介绍陕西省数字证书认证中心（2003 年成立、新三板挂牌、持有工信部电子认证服务许可证等）；后者依据《电子签名法》第 13、14、16 条，说明可靠电子签名的条件与第三方认证的作用。两条回答末尾都标注了信息来源。</p>
+
+<h1 id="section-4">四、同时修正的问题与可信边界</h1>
+
+<h2 id="sub-4-1">（一）与原版相比的口径修正</h2>
+<p class="p">除新增能力外，这一版还纠正了原版两处前后不一致的地方：</p>
+<ul class="op">
+<li><b>法人本人场景的出口</b>：原版在登记信息显示「操作人即法定代表人」时，仍给出「不是，查看其他方式」，点击后不修正登记信息就直接进入经办人材料页，页面上的法定代表人仍是王建国；新版改为「如您并非登记法定代表人：修改单位信息」，先修正单位信息，再由 AI 重新比对、重新推荐办理方式；</li>
+<li><b>打款提示对齐 CA 页面</b>：原版在「CA 向公司打款」路径写「按页面提示回填金额及附言」，与陕西 CA 页面「回填金额即可」的实际要求不一致；新版统一为「公司向 CA 打款无需附言，按页面给出的账户、固定备注与金额打款；CA 向公司打款只需回填金额」。</li>
+</ul>
+
+<h2 id="sub-4-2">（二）可信边界：不编造、不越权</h2>
+<p class="p">AI 介入越深，边界越要说清楚。这一版在演示里保留了几条约束，也是现场被问到时可以直接说明的地方：</p>
+<ul class="op">
+<li><b>查不到就写查不到</b>：境外单位注册代码显示「未查询到，请补充」，不由 AI 推测；</li>
+<li><b>每个字段标来源</b>：区分用户填写、公开登记、登录信息，推荐区标注「置信度高」与查询日期；</li>
+<li><b>只读与脱敏</b>：从 OA 获取的证件号、手机号、账号在页面上脱敏展示且只读，不回写 OA；</li>
+<li><b>规则边界</b>：只有陕西CA 配置了完整规则，切到上海CA、亚数CA 时明确提示「认证规则待配置」；需要线下签章的授权书不由 AI 代签，始终由用户下载、签章、上传。</li>
+</ul>
+
+<h1 id="section-5">五、验证情况与后续计划</h1>
+<p class="p">交付前做了以下检查，均为实际执行结果：</p>
+<ul class="op">
+<li><b>代码规模</b>：最新版脚本 5.9 万字符、106 个函数，原版为 2.4 万字符、35 个函数；两版都是单个 HTML 文件，无外部依赖，用 Chrome 或 Edge 直接打开即可；</li>
+<li><b>自动化测试</b>：三套回归共 146 项断言全部通过，覆盖统一 OA 入口的展示与状态（39 项）、五条路径从预填到审核中的 CA 全流程（85 项）与基础路径回归（22 项）；小助手问答另有 37 项检查通过；</li>
+<li><b>页面检查</b>：用无头浏览器截图核验了方式推荐、OA 获取卡片、自备高亮与 CA 审核态等关键页面；</li>
+<li><b>数据声明</b>：演示中的单位、人名、证件号、账户均为虚构占位；材料识别、OA 调取与审核结果均为前端模拟，不连接真实系统。</li>
+</ul>
+<p class="p">如果演示效果被认可，后续可以按四步推进：一是接入真实的 OA MCP / Skill、证照识别与陕西 CA 提交接口，替换当前模拟；二是在 CA 回传审核结果后，由 AI 解读退回原因并定位到具体材料，用户只改受影响的部分；三是补齐上海CA、亚数CA 的办理规则，入口与交互结构已经预留；四是以进入 CA 后的一次通过率、平均办理时长、退回率与人工咨询量作为上线后的衡量指标。</p>
+
+<h1 id="section-6">六、三分钟查看动线</h1>
+<p class="p">如果只想快速看一遍，可按表 2 的六步操作，约 3 分钟。完整的 10 分钟讲解脚本与口播稿见另文《让CA认证一次就过：AI认证顾问10分钟大会演示脚本》。</p>
+<table class="tbl">
+<caption>表 2　三分钟查看动线</caption>
+<colgroup><col style="width:10%"><col style="width:40%"><col style="width:50%"></colgroup>
+<thead><tr><th>步骤</th><th>操作</th><th>关键看点</th></tr></thead>
+<tbody>
+<tr><td class="k">1 打开</td><td>用 Chrome 或 Edge 打开 ca-ai-auth-demo-v2.html</td><td>证书服务下方出现「AI 认证顾问已就绪」，点「开始智能办理」</td></tr>
+<tr><td class="k">2 看判断</td><td>等待三条工具调用结束</td><td>每条显示参数与结果；字段标来源；两种方式对比表；推荐「邀请法定代表人办理」</td></tr>
+<tr><td class="k">3 看取数</td><td>点「法人方便，邀请办理」→ 点「✦ 从 OA 获取已有信息」</td><td>工具逐条调用；完成后标「已由 OA 获取」，需自备项高亮为「需您自行准备」</td></tr>
+<tr><td class="k">4 看预审与授权书</td><td>返回后点「不方便，继续由我办理」；点「✦ 从 OA 获取已有信息」；在营业执照一栏点「上传营业执照」先传一次任意文件、再传一次；点「✦ AI 预填授权书」并上传授权书</td><td>首次上传给出失败原因与改法，再次通过；授权书按官方模板预填，可预览并下载 PDF，上传即通过；自检清单逐条变为已就绪</td></tr>
+<tr><td class="k">5 看 CA 页</td><td>点「带入信息并前往 CA」</td><td>默认选中「经办人办理」，右侧 11 项逐项打勾并填入，自动提交后进入「审核中」</td></tr>
+<tr><td class="k">6 问小助手</td><td>点右下角「有疑问？问 AI 小助手」</td><td>前两条为「介绍下陕西CA」「为什么要CA认证」，回答附信息来源</td></tr>
+</tbody>
+</table>
+<p class="note">注：第 4 步首次上传任意文件都会触发一次模拟失败，用于展示 AI 的失败原因与修复建议；第二次上传或从 OA 获取后即通过。</p>
+
+</section>
+</body>
+</html>

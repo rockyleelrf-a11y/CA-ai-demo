@@ -1,0 +1,365 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root{--blue:#1769ed;--ink:#172b4d;--muted:#75849b;--line:#e4e9f1;--bg:#f1f3f8;--green:#16885a;--red:#c74b4b;--pale:#f4f8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+button{font-family:inherit}
+.topbar{height:56px;background:#fff;border-bottom:1px solid #e8ebf0;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:0 24px}
+.leftnav{color:#718096}.hamb{font-size:19px;margin-right:20px}.back{border-left:1px solid #e4e8ee;padding-left:18px}
+.title{text-align:center;font-size:16px;font-weight:700}.rightnav{text-align:right}
+.scene-select{font-family:inherit;font-size:12px;border:1px solid #e0e6ef;background:#fff;border-radius:5px;padding:7px 10px;color:#51627c;max-width:245px}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:8px 17px;font-size:13px;margin-left:12px;cursor:pointer}
+.wrap{max-width:1000px;margin:16px auto 40px}
+.card{background:#fff;border-radius:4px;padding:16px 20px;margin-bottom:12px}
+.sectitle{font-weight:700;margin-bottom:13px;font-size:13px}
+.ca-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ca-card{border:1px solid var(--line);border-radius:5px;padding:13px 15px;cursor:pointer;min-height:91px;position:relative;transition:.15s}
+.ca-card:hover{border-color:#a9c8f7}
+.ca-card.selected{border-color:#4d94ff;background:#f8fbff;box-shadow:0 0 0 2px #eaf3ff}
+.ca-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:650}
+.ca-icon{width:26px;height:28px;flex:none;border-radius:6px;background:#eaf3ff;color:#3179e3;display:grid;place-items:center;font-size:16px}
+.ca-desc{font-size:11px;color:#74839a;margin:5px 0 0 35px}
+.ai-pill{display:none;position:absolute;right:11px;top:11px;border:1px solid #b7d5ff;background:#fff;color:#1769ed;border-radius:20px;padding:5px 10px;font-size:11px;cursor:pointer}
+.selected .ai-pill{display:inline-block}.ca-card.selected .ca-title{padding-right:110px}
+.ai-banner{display:none;align-items:center;gap:12px;border:1px solid #cfe0fb;background:linear-gradient(90deg,#f3f8ff,#fff);border-radius:6px;padding:11px 14px;margin-top:12px;font-size:12px;color:#3a4d6b}
+.ai-banner.on{display:flex}
+.spark{width:28px;height:28px;flex:none;border-radius:9px;background:linear-gradient(145deg,#65a6ff,#545ee8);color:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 4px 10px rgba(71,118,220,.25)}
+.spark.sm{width:18px;height:18px;font-size:10px;box-shadow:none}
+.ai-banner .btn{margin-left:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:12px}
+.field{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px}
+.field label{color:#526783;font-size:13px}
+.field input,.field select{height:34px;border:1px solid #dfe5ee;border-radius:4px;padding:0 10px;color:#223550;background:#fff;font:13px inherit;min-width:0}
+.field input:disabled{background:#f0f2f6;color:#78879c}.required{color:#ee6363}
+.bottomstrip{background:#fff;border-radius:4px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;color:#74839a;font-size:12px}
+.bottomstrip button{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:8px 19px;font-size:13px;cursor:pointer}
+.drawerbg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(16,33,59,.45);backdrop-filter:blur(4px);z-index:10}
+.drawerbg.open{display:flex}
+.drawer{width:min(880px,100%);height:min(88vh,820px);background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 28px 90px rgba(14,30,60,.4);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dhead{height:64px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:linear-gradient(115deg,#f3f8ff,#fff)}
+.dtitle{font-weight:700;font-size:16px}.subtitle{font-size:11px;color:#8a96a8}
+.close{border:0;background:none;color:#8b97a8;font-size:24px;cursor:pointer;border-radius:8px;width:32px;height:32px}
+.close:hover{background:#eaf1fa}
+.dmain{flex:1;overflow:auto;padding:18px 22px 72px}
+.ai-progress{display:flex;align-items:center;gap:6px;margin:0 0 15px;color:#8a96a8;font-size:11px}
+.ai-progress .step{flex:1;display:flex;align-items:center;gap:6px}
+.ai-progress .step i{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;color:#8490a2;font-size:10px;font-style:normal}
+.ai-progress .step.current{color:#145fce;font-weight:700}.ai-progress .step.current i{background:#e8f3ff;color:#1769ed;box-shadow:0 0 0 4px #eaf3ff}
+.ai-progress .step.done{color:#2676d9}.ai-progress .step.done i{background:#e8f3ff;color:#1769ed}
+.ai-progress .line{height:1px;background:#e6ebf2;flex:1;min-width:8px}
+.tool{display:flex;align-items:flex-start;gap:10px;border:1px solid #e6edf7;border-radius:9px;padding:10px 12px;margin:8px 0;background:#fff;font-size:12px;opacity:.5;transition:opacity .2s}
+.tool.run,.tool.done{opacity:1}
+.tool.run{border-color:#b7d5ff;background:#f8fbff}
+.tool .st{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#eef1f6;color:#8490a2}
+.tool.run .st{border:2px solid #cfe0f6;border-top-color:#287cf0;background:#fff;animation:spin .7s linear infinite}
+.tool.done .st{background:#e8f7f0;color:#1a9a66}
+.tool .tname{font-weight:600;color:#243b5e}
+.tool .targs{font-family:Consolas,"Courier New",monospace;font-size:11px;color:#6b7a90;background:#f4f6fa;border-radius:4px;padding:1px 6px;margin-left:6px}
+.tool .tres{color:#5e7089;margin-top:3px}.tool .tres b{color:#1a9a66;font-weight:600}
+.chat{position:relative;padding:12px 13px 12px 43px;border-radius:8px;background:var(--pale);color:#354966;margin:10px 0 13px;font-size:13px;line-height:1.7}
+.chat:before{content:'AI';position:absolute;left:12px;top:13px;width:22px;height:22px;border-radius:7px;background:linear-gradient(145deg,#65a6ff,#545ee8);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center}
+.chat strong{color:#1d5cae}
+.muted{color:#7d8ba0;font-size:11px}
+.data{border:1px solid #e7edf5;border-radius:7px;padding:8px 12px;margin:10px 0}
+.datarow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;font-size:12px}
+.datarow label{color:#8290a4;flex:none}
+.datarow strong{display:flex;align-items:center;gap:6px;font-weight:600;flex-wrap:wrap;justify-content:flex-end;text-align:right}
+.src{font-size:10px;color:#7a8aa0;background:#f1f4f8;border-radius:9px;padding:1px 7px;font-weight:400}
+.src.hi{color:#21754f;background:#eaf8f1}
+.identity-tag{font-size:10px;color:#9b6530;background:#fff4e5;border-radius:9px;padding:2px 6px;white-space:nowrap}
+.identity-tag.match{color:#21754f;background:#eaf8f1}
+.weaklink{font-size:11px;color:#71829a;text-decoration:underline;cursor:pointer}
+.data input{border:1px solid #dfe5ed;border-radius:4px;padding:6px 8px;font:12px inherit;width:100%;margin-top:5px}
+.reason-card{border:1px solid #d7e7fc;background:linear-gradient(115deg,#f1f7ff,#fff 83%);border-radius:8px;padding:12px;margin:10px 0}
+.reason-top{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#245eae}
+.reason-top .spark{width:23px;height:23px;border-radius:6px;background:#e2efff;color:#287cf0;font-size:12px;box-shadow:none}
+.conf{margin-left:auto;font-size:10px;font-weight:400;color:#21754f;background:#eaf8f1;border-radius:10px;padding:2px 8px}
+.reason-card ul{margin:7px 0 0;padding-left:18px;font-size:12px;color:#4d5f79}
+.reason-card li{margin:3px 0}
+.cmp{width:100%;border-collapse:collapse;margin-top:9px;font-size:11px}
+.cmp th,.cmp td{border:1px solid #e3ebf6;padding:6px 8px;text-align:left}
+.cmp th{background:#fff;color:#51627c;font-weight:600}
+.cmp td:first-child{color:#7d8ba0;width:110px}
+.cmp .rec{color:#1769ed}
+.ai-warn{background:#fff8e9;border:1px solid #f4e4bc;color:#8a661f;padding:9px 11px;border-radius:7px;font-size:12px;margin:10px 0}
+.choice{border:1px solid #e3e9f1;border-radius:7px;padding:12px;margin:9px 0}
+.choice.invite{border-color:#b9d5fa;background:#f8fbff}
+.choice strong{font-size:13px}
+.choice p{font-size:11px;color:#708099;margin:5px 0 0}
+.choiceFoot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:8px}
+.choiceFoot .btn{flex:none}
+.route-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.route-badge{font-size:10px;color:#1769ed;background:#eaf3ff;border-radius:10px;padding:2px 7px}
+.route-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.route-meta span{font-size:10px;color:#687b95;background:#f2f5f9;border-radius:10px;padding:2px 7px}
+.btnrow{display:flex;gap:9px;margin:12px 0;flex-wrap:wrap}
+.btn{border:1px solid #d8e1ed;color:#516580;background:#fff;padding:8px 12px;border-radius:5px;cursor:pointer;font:12px inherit}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(23,105,237,.16)}
+.btn.blue:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 6px 15px rgba(23,105,237,.22)}
+.btn.sm{padding:5px 10px;font-size:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.prep-group{border:1px solid #e6ebf2;border-radius:9px;padding:13px 15px;margin:9px 0;background:#fff;transition:border-color .15s}
+.prep-group:focus-within{border-color:#a8c9f4}
+.prep-group.ok{border-color:#bfe6d3;background:#fbfffd}
+.prep-group.bad{border-color:#f1c9c6;background:#fffbfb}
+.prep-head{display:flex;align-items:flex-start;gap:9px}
+.num{width:24px;height:24px;flex:none;border-radius:50%;background:#eff5ff;color:#2778e7;display:grid;place-items:center;font-size:11px;font-weight:650}
+.prep-title{font-size:12px;font-weight:650}
+.prep-desc{font-size:10px;color:#8290a3}
+.tail{margin-left:auto;display:flex;gap:8px;align-items:center}
+.prep-body{margin:8px 0 0 33px}
+.dinput{width:100%;border:1px solid #dfe5ed;border-radius:5px;padding:9px;font:12px inherit;color:#283b58}
+.dinput.error{border-color:#d96a6a}.dinput.good{border-color:#55ae7d}
+.filelabel{font-size:10px;color:#1769ed;border:1px solid #cfe0f8;border-radius:4px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.filelabel input{display:none}
+.download{font-size:11px;color:#1769ed;cursor:pointer;text-decoration:underline}
+.upload-state{display:none;font-size:11px;margin-top:5px}
+.upload-state.bad,.upload-state.good,.upload-state.checking{display:block}
+.upload-state.bad{color:var(--red)}.upload-state.good{color:var(--green)}.upload-state.checking{color:#3171bd}
+.upload-state.checking:before{content:"";display:inline-block;width:10px;height:10px;border:1.5px solid #cfe0f6;border-top-color:#287cf0;border-radius:50%;margin-right:6px;vertical-align:-1px;animation:spin .7s linear infinite}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:4px}
+.chk{font-size:11px;display:flex;gap:6px;align-items:flex-start;color:#46826a}
+.chk i{font-style:normal;flex:none;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:#e8f7f0;color:#1a9a66;margin-top:3px}
+.chk b{font-weight:600;margin-right:2px}
+.chk.bad{color:#b4463f}.chk.bad i{background:#fdeceb;color:#c74b4b}
+.fixtip{grid-column:1/-1;background:#fff8e9;border:1px solid #f4e4bc;color:#8a661f;padding:7px 10px;border-radius:6px;margin-top:4px}
+.letter{background:#fffef9;border:1px dashed #d9c89a;border-radius:6px;padding:12px 14px;font-size:12px;line-height:1.9;white-space:pre-wrap;margin:8px 0;font-family:"SimSun","Songti SC",serif;color:#3a3a3a}
+.letter b{color:#1769ed;font-weight:600}
+.lt-title{text-align:center;font-weight:700;font-size:15px;letter-spacing:2px;margin-bottom:6px;color:#222}
+.letter p{margin:5px 0;text-indent:2em;line-height:2}
+.lt-sign{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.lt-date{margin-top:6px;text-align:right}
+.letter b.miss,.miss{color:#c74b4b;font-weight:600}
+.lt-bar{display:flex;align-items:center;gap:10px;margin:6px 0 2px;flex-wrap:wrap}
+.lt-note{font-size:11px;color:#6b7a90;line-height:1.9;margin:4px 0 2px}
+.lt-note b{color:#1769ed;font-weight:600}
+.lt-note b.miss{color:#c74b4b}
+.btn.ai{color:#1769ed;border-color:#b7d5ff;background:#f6faff}
+.btn.ai:hover{background:#eaf3ff}
+.btn.ai:disabled{opacity:.75}
+.mini-spin{display:inline-block;width:10px;height:10px;border:1.5px solid #cfe0f6;border-top-color:#287cf0;border-radius:50%;vertical-align:-1px;margin-right:4px;animation:spin .7s linear infinite}
+.srctag{font-size:10px;color:#21754f;background:#eaf8f1;border-radius:10px;padding:3px 8px;white-space:nowrap}
+.fetchcard{display:flex;gap:9px;align-items:center;border:1px solid #d7e7fc;background:#f6faff;border-radius:7px;padding:8px 10px;margin-top:8px;font-size:11px}
+.fetchcard .fc-ic{width:26px;height:30px;flex:none;border-radius:5px;background:#e3efff;color:#2b6fd6;display:grid;place-items:center;font-size:14px}
+.fetchcard b{font-weight:600;color:#243b5e;font-size:11px}
+.preflight{border:1px solid #d7e7fc;background:#f6faff;border-radius:8px;padding:11px 13px;margin:10px 0;font-size:12px}
+.preflight h5{margin:0 0 6px;font-size:12px;display:flex;align-items:center;gap:6px;color:#245eae}
+.pf{display:flex;gap:8px;align-items:center;padding:3px 0;color:#3f5372}
+.pf i{font-style:normal;flex:none;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:#e8f7f0;color:#1a9a66}
+.pf.todo{color:#8a661f}.pf.todo i{background:#fff2d6;color:#b7791f}
+.pf.pending{color:#6b7a90}.pf.pending i{background:#eef1f6;color:#8490a2}
+.inline-result{font-size:11px;border-radius:5px;padding:8px 10px;margin:9px 0;display:none}
+.inline-result.good{display:block;background:#f0faf4;color:#28734f}
+.radioBox{display:flex;gap:8px;flex-wrap:wrap}
+.radioOption{border:1px solid #e0e7f0;border-radius:5px;padding:7px 9px;font-size:11px;cursor:pointer}
+.radioOption.on{border-color:#66a2ff;background:#f4f9ff;color:#1769ed}
+.payhint{font-size:11px;color:#7a8799;background:#f7f8fa;border-radius:5px;padding:8px;margin-top:7px}
+.memo{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px}
+.memo code{flex:1;background:#fff;border:1px solid #dfe5ee;border-radius:5px;padding:7px 10px;font-family:Consolas,monospace;color:#243b5e}
+.actionbar{border-top:1px solid #edf0f5;padding-top:13px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:9px}
+.stepbar{display:flex;gap:7px;align-items:center;margin:3px 0 14px;font-size:10px;color:#8794a7}
+.stepbar span{padding:5px 8px;border-radius:15px;background:#f1f3f7}.stepbar span.on{background:#eaf3ff;color:#1769ed}
+.ca-block{border:1px solid #e6ebf2;border-radius:7px;margin:11px 0;padding:13px}
+.ca-block h4{margin:0 0 9px;font-size:13px}
+.ca-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ca-field label{display:block;font-size:10px;color:#7e8ba0;margin-bottom:4px}
+.ca-field input{width:100%;border:1px solid #e0e6ed;border-radius:4px;padding:8px;font:12px inherit;color:#354966}
+.ca-filled{background:#f6f8fb}
+.ca-field.prefilled{position:relative}
+.ca-field.prefilled input{padding-right:64px}
+.tag-ai{position:absolute;right:7px;bottom:9px;font-size:9px;color:#1769ed;background:#eaf3ff;border-radius:8px;padding:1px 6px}
+.tag-inl{font-size:10px;color:#1769ed;background:#eaf3ff;border-radius:8px;padding:1px 6px}
+.toast{position:fixed;z-index:20;bottom:25px;left:50%;transform:translateX(-50%);background:#263850;color:#fff;padding:9px 16px;border-radius:6px;font-size:12px;display:none}
+.drawer{position:relative}
+.chatfab{position:absolute;right:18px;bottom:18px;z-index:6;display:none;align-items:center;gap:6px;border:1px solid #b7d5ff;background:#fff;color:#1769ed;border-radius:22px;padding:8px 14px 8px 10px;font-size:12px;cursor:pointer;box-shadow:0 8px 22px rgba(37,101,208,.22)}
+.chatfab.on{display:inline-flex}
+.chatfab .spark{width:20px;height:20px;font-size:11px;border-radius:7px;box-shadow:none}
+.chatpop{position:absolute;right:16px;bottom:64px;z-index:7;width:312px;max-height:min(460px,calc(100% - 150px));display:none;flex-direction:column;background:#fff;border:1px solid #d5e4fb;border-radius:14px;box-shadow:0 18px 50px rgba(20,45,90,.24);overflow:hidden}
+.chatpop.open{display:flex}
+.chatpop-head{flex:none;display:flex;align-items:center;gap:7px;padding:10px 12px;background:linear-gradient(115deg,#f1f7ff,#fff);border-bottom:1px solid #e8eef8;font-size:12px;font-weight:700;color:#1d5cae}
+.chatpop-head .spark{width:20px;height:20px;font-size:11px;border-radius:7px;box-shadow:none}
+.chatpop-head .x{margin-left:auto;border:0;background:none;color:#8b97a8;font-size:16px;cursor:pointer;width:24px;height:24px;border-radius:6px}
+.chatpop-head .x:hover{background:#eaf1fa}
+.chatlog{flex:1;min-height:96px;overflow:auto;padding:8px 12px 4px}
+.chat-empty{font-size:11px;color:#8a96a8;line-height:1.7;padding:4px 2px}
+.msg{display:flex;gap:7px;margin:7px 0;font-size:12px}
+.msg .who{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:9px;font-weight:700;background:linear-gradient(145deg,#65a6ff,#545ee8);color:#fff}
+.msg.user{flex-direction:row-reverse}.msg.user .who{background:#e6ecf5;color:#51627c}
+.bubble{padding:7px 10px;border-radius:10px;background:#f4f8ff;max-width:86%;line-height:1.65;color:#354966}
+.msg.user .bubble{background:#1769ed;color:#fff}
+.bubble .btn{margin-top:6px}
+.bubble code{font-family:Consolas,monospace;background:#fff;border:1px solid #dfe5ee;border-radius:4px;padding:1px 5px;color:#243b5e}
+.chatbar{flex:none;border-top:1px solid var(--line);padding:7px 10px 10px;background:#fff}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;align-items:center}
+.chips span{font-size:10px;color:#8a96a8}
+.chip{font-size:10px;border:1px solid #cfe0f8;color:#1769ed;background:#fff;border-radius:12px;padding:3px 8px;cursor:pointer}
+.chip:hover{background:#f1f7ff}
+.chatrow{display:flex;gap:6px}
+.chatrow input{flex:1;min-width:0;border:1px solid #dfe5ee;border-radius:8px;padding:8px 10px;font:12px inherit}
+.chatrow .btn{padding:7px 10px}
+.foot-note{font-size:10px;color:#95a1b3;margin-top:7px;line-height:1.5}
+@media(max-width:750px){.topbar{padding:0 10px;grid-template-columns:1fr 1.2fr 1.5fr}.scene-select{max-width:150px}.wrap{margin:10px}.ca-list{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field{grid-template-columns:95px 1fr}.topbar .submit{display:none}.ca-card{min-height:78px}.ca-grid,.checks{grid-template-columns:1fr}.drawerbg{padding:10px}.drawer{height:94vh;border-radius:12px}.dhead{padding:0 15px}.dmain{padding:14px 14px 18px}.chatpop{right:12px;width:calc(100% - 24px)}.chatfab{right:12px;bottom:12px}}
+
+/* ================= 模拟陕西 CA 认证页 ================= */
+.ca-root{position:fixed;inset:0;z-index:30;background:#f2f3f5;overflow:auto;display:none}
+.ca-root.open{display:block}
+.ca-page{min-height:100%;display:flex;flex-direction:column;font-size:13px;color:#303133;background:#f2f3f5;font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif}
+.ca-top{position:sticky;top:0;z-index:5;height:54px;background:#fff;display:flex;align-items:center;padding:0 18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ca-top-l{width:170px;display:flex;align-items:center;gap:6px;color:#606266;font-size:13px}
+.ca-globe{font-size:14px;opacity:.75}
+.ca-top-c{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:700;color:#1f1f1f;white-space:nowrap}
+.ca-mark{width:34px;height:20px;border-radius:11px 11px 11px 3px;background:#e1251b;color:#fff;font-size:10px;display:grid;place-items:center;font-weight:800;letter-spacing:.5px;transform:skewX(-9deg);flex:none}
+.ca-top-r{display:flex;gap:8px;justify-content:flex-end;min-width:170px}
+.ca-btn{height:30px;padding:0 14px;border:1px solid #dcdfe6;background:#fff;color:#606266;font-size:12px;border-radius:3px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ca-btn:hover{border-color:#e1251b;color:#e1251b}
+.ca-btn.red{background:#e1251b;border-color:#e1251b;color:#fff}
+.ca-btn.red:hover{background:#c91c13;border-color:#c91c13;color:#fff}
+.ca-btn:disabled{opacity:.55;cursor:not-allowed}
+.ca-btn.pulse{animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,37,27,.45)}70%{box-shadow:0 0 0 9px rgba(225,37,27,0)}100%{box-shadow:0 0 0 0 rgba(225,37,27,0)}}
+.ca-wrap{width:100%;flex:1;max-width:920px;margin:0 auto;padding:14px 18px 26px}
+.ca-notice{display:flex;align-items:center;gap:8px;background:#fdecec;border:1px solid #f6c6c2;color:#c0392b;padding:9px 14px;border-radius:2px;font-size:12px;margin-bottom:12px;line-height:1.6}
+.ca-notice b{color:#d3251a}
+.ca-warn-ic{width:16px;height:16px;border-radius:50%;background:#e1251b;color:#fff;font-size:11px;display:grid;place-items:center;flex:none;font-weight:700}
+.ca-sum{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4e7ed;border-radius:3px;padding:0 16px;height:50px;margin-bottom:12px;font-size:13px;color:#606266}
+.ca-sum b{color:#303133}
+.ca-sum i{width:1px;height:16px;background:#e4e7ed;margin:0 6px}
+.ca-sum .ca-switch{margin-left:auto;height:28px;padding:0 14px;border:1px solid #e1251b;color:#e1251b;background:#fff;border-radius:14px;font-size:12px;cursor:pointer;font-family:inherit}
+.ca-sum .ca-switch:hover{background:#fff5f4}
+.ca-card{background:#fff;border-radius:3px;padding:18px 24px 20px;margin-bottom:12px}
+.ca-sec-t{font-size:14px;font-weight:700;color:#303133;margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+.ca-sec-sub{font-size:12px;font-weight:400;color:#909399}
+.ca-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.ca-tab{min-width:96px;text-align:center;padding:9px 14px;border:1px solid #dcdfe6;border-radius:2px;font-size:13px;color:#303133;background:#fff;transition:.18s}
+.ca-tab.on{border-color:#e1251b;color:#e1251b;background:#fff7f6;box-shadow:inset 0 0 0 1px #e1251b}
+.ca-methods{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}
+.ca-method{position:relative;display:flex;gap:12px;border:1px solid #dcdfe6;border-radius:4px;padding:14px 16px 16px;background:#fff;transition:.18s;cursor:pointer}
+.ca-method:hover{border-color:#eba29c}
+.ca-method.on{cursor:default}
+.ca-method.on{border-color:#e1251b;background:linear-gradient(180deg,#fff8f7,#fff);box-shadow:inset 0 0 0 1px #e1251b}
+.ca-mic{width:34px;height:34px;border-radius:50%;background:#f2f3f5;color:#606266;display:grid;place-items:center;flex:none}
+.ca-method.on .ca-mic{background:#fde8e6;color:#e1251b}
+.ca-method b{font-size:13px;color:#303133;display:block;margin-bottom:4px}
+.ca-method p{margin:0;font-size:11px;line-height:1.6;color:#909399}
+.ca-method.on:after{content:'✓';position:absolute;right:0;bottom:0;width:20px;height:18px;background:#e1251b;color:#fff;font-size:11px;display:grid;place-items:center;border-radius:4px 0 3px 0}
+.caf{display:flex;align-items:center;gap:14px;margin:12px 0;position:relative}
+.caf>label{width:140px;flex:none;color:#303133;font-size:13px;padding-left:10px}
+.caf>label i,.ca-row>label i{color:#e1251b;font-style:normal;margin-right:3px}
+.caf input{width:400px;height:36px;border:1px solid #dcdfe6;border-radius:3px;padding:0 10px;font:13px inherit;color:#303133;background:#fff;outline:none;transition:border-color .18s,box-shadow .18s,background .18s}
+.caf.typing input{border-color:#e1251b;box-shadow:0 0 0 3px rgba(225,37,27,.13);background:#fffdfb}
+.caf.filled input{border-color:#c0c4cc}
+.caf-ok{position:absolute;left:562px;color:#2ba471;font-size:12px;opacity:0;transition:.2s}
+.caf.filled .caf-ok{opacity:1}
+.ca-row{display:flex;gap:14px;align-items:flex-start;margin:6px 0 14px}
+.ca-row>label{width:140px;flex:none;padding-left:10px;padding-top:8px;font-size:13px}
+.ca-fld{flex:1;min-width:0}
+.ca-fhint{font-size:12px;color:#606266;line-height:1.8}
+.ca-fhint a,.ca-link{color:#e1251b;cursor:pointer;text-decoration:none;margin-left:6px}
+.ca-fhint a:hover,.ca-link:hover{text-decoration:underline}
+.ca-fhint2{font-size:11px;color:#a8abb2}
+.ca-upload{width:150px;height:96px;border:1px solid #e4e7ed;border-radius:2px;background:#fafafa;margin-top:6px;position:relative;overflow:hidden;transition:.2s}
+.ca-up-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#909399;font-size:12px}
+.ca-up-empty span{font-size:20px;line-height:1}
+.ca-up-empty em{font-style:normal}
+.ca-up-done{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;background:#f6fbf8;border:1px solid #bfe3cf;text-align:center}
+.ca-upload.has-file .ca-up-empty{display:none}
+.ca-upload.has-file .ca-up-done{display:flex}
+.ca-up-done .fi{font-size:20px;color:#2ba471;line-height:1}
+.ca-up-done b{font-size:10px;font-weight:600;color:#303133;word-break:break-all;line-height:1.4}
+.ai-tag{font-size:9px;color:#1769ed;background:#eaf3ff;border-radius:8px;padding:1px 6px;white-space:nowrap}
+.ca-auth-tip{font-size:12px;color:#606266;line-height:1.9}
+.ca-auth-tip b{color:#303133;font-weight:600}
+.ca-doc{display:none;position:relative;width:150px;margin-top:8px}
+.ca-authbox.has-doc .ca-doc{display:block}
+.ca-authbox.has-doc .ca-doc-empty{display:none}
+.ca-doc-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:150px;height:104px;margin-top:8px;border:1px dashed #dcdfe6;border-radius:2px;background:#fafafa;color:#909399;font-size:12px}
+.ca-doc-empty span{font-size:18px;line-height:1}
+.ca-doc-empty em{font-style:normal}
+.ca-doc-in{width:150px;height:104px;background:#fff;border:1px solid #e4e7ed;position:relative;overflow:hidden}
+.ca-doc-in:before{content:'';position:absolute;left:36px;right:36px;top:14px;height:4px;background:#555;border-radius:1px;opacity:.72}
+.ca-doc-lines{position:absolute;left:14px;right:14px;top:28px;height:48px;background:repeating-linear-gradient(#cfcfcf 0 1.5px,transparent 1.5px 7px);opacity:.9}
+.ca-doc-seal{position:absolute;right:18px;bottom:32px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(215,40,30,.72)}
+.ca-doc-seal:after{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(215,40,30,.45)}
+.ca-doc-mod{position:absolute;left:0;right:0;bottom:0;height:24px;background:rgba(60,64,74,.82);color:#fff;font-size:11px;display:grid;place-items:center;cursor:pointer;letter-spacing:3px}
+.ca-status{display:none;align-items:center;gap:8px;background:#e8f3ff;color:#1a6fd4;font-size:13px;padding:10px 14px;border-radius:3px;margin-top:12px}
+.ca-status.show{display:flex}
+.ca-status .dot{width:8px;height:8px;border-radius:50%;background:#2f7fe0;flex:none;position:relative}
+.ca-status .dot:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(47,127,224,.4);animation:ring 1.6s infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.ca-status small{color:#5b8fd6;font-size:11px;margin-left:auto}
+.ca-radios{display:flex;gap:24px;margin:12px 0 4px}
+.ca-radio{display:flex;align-items:center;gap:7px;font-size:13px;color:#303133;cursor:default}
+.ca-radio .rd{width:14px;height:14px;border-radius:50%;border:1px solid #dcdfe6;position:relative;flex:none;background:#fff;transition:.15s}
+.ca-radio.on .rd{border-color:#e1251b}
+.ca-radio.on .rd:after{content:'';position:absolute;inset:3px;border-radius:50%;background:#e1251b}
+.ca-pay-body{margin-top:6px}
+.ca-payblock{display:none}
+.ca-payblock.show{display:block}
+.ca-pay-lead{font-size:12px;color:#606266;margin:4px 0 8px;line-height:1.7}
+.ca-payinfo{background:#f7f8fa;border:1px solid #eef0f3;border-radius:3px;padding:14px 16px}
+.ca-payinfo-h{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#606266;margin-bottom:10px;line-height:1.6}
+.ca-pay-links{display:flex;gap:14px;flex:none}
+.ca-pay-links a{color:#606266;font-size:12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ca-pay-links a:hover{color:#e1251b}
+.ca-dl>div{display:flex;font-size:12px;line-height:2.1;color:#303133}
+.ca-dl label{width:88px;flex:none;color:#909399}
+.ca-dl .amt{color:#e1251b;font-weight:700;font-size:15px}
+.ca-payb{padding:4px 0}
+.ca-payb .caf{margin:10px 0}
+.ca-payb .caf input{width:360px;height:34px}
+.ca-payb .caf input.gray{background:#f5f7fa;color:#909399}
+.ca-payb .caf-ok{left:520px}
+.ca-status.show{margin:4px 0 14px}
+.ca-card>.ca-status.show{width:100%}
+.ca-foot{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #e4e7ed;padding:10px 18px;display:flex;align-items:center;justify-content:flex-end;gap:16px;box-shadow:0 -2px 8px rgba(0,0,0,.04);margin-top:4px}
+.ca-foot-btns{display:flex;gap:8px;flex:none;align-items:center}
+.ca-done-tag{font-size:12px;color:#2ba471;display:flex;align-items:center;gap:6px;flex:none}
+/* AI 写入进度浮层 */
+.ca-ai{position:fixed;right:14px;top:72px;width:212px;background:#fff;border-radius:10px;border:1px solid #f3d9d6;box-shadow:0 10px 30px rgba(120,30,20,.12);z-index:6;overflow:hidden;font-size:11px}
+.ca-ai-h{display:flex;align-items:center;gap:6px;padding:9px 11px;background:linear-gradient(115deg,#fff3f2,#fff);border-bottom:1px solid #f6e4e2;font-size:12px;color:#b3241a}
+.ca-ai-h b{font-weight:700}
+.ca-ai-ic{width:19px;height:19px;border-radius:6px;background:linear-gradient(145deg,#f0524a,#c81e14);color:#fff;display:grid;place-items:center;font-size:10px;flex:none}
+.ca-ai-n{margin-left:auto;font-size:10px;color:#b3241a;background:#fde8e6;border-radius:9px;padding:1px 7px;font-weight:400}
+.ca-ai-msg{padding:9px 11px 4px;color:#5c4a48;line-height:1.65}
+.ca-ai-msg b{color:#303133}
+.ca-ai-steps{padding:2px 11px 8px}
+.cast{display:flex;align-items:flex-start;gap:6px;padding:3px 0;color:#a89492;font-size:11px;line-height:1.5;transition:color .2s}
+.cast i{width:12px;height:12px;border-radius:50%;border:1.5px solid #e3cfcd;flex:none;margin-top:2px;position:relative;box-sizing:border-box;transition:.2s}
+.cast.run{color:#b3241a}
+.cast.run i{border-color:#f0b3ae;border-top-color:#e1251b;animation:spin .7s linear infinite}
+.cast.done{color:#3d3737}
+.cast.done i{background:#eaf8f1;border-color:#b9e3cc}
+.cast.done i:after{content:'✓';position:absolute;left:1px;top:-3px;font-size:9px;color:#1a9a66}
+.ca-ai-foot{padding:8px 11px;border-top:1px dashed #f0e3e1;font-size:10px;color:#9a8886;line-height:1.6}
+@media(max-width:1400px){.ca-ai{display:none}}
+.ca-mask{position:fixed;inset:0;z-index:8;background:rgba(255,255,255,.72);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center}
+.ca-mask.on{display:flex}
+.ca-mask-in{background:#fff;border-radius:10px;padding:20px 28px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 44px rgba(0,0,0,.16);font-size:13px;color:#303133;border:1px solid #f3e3e1}
+.ca-spin{width:18px;height:18px;border:2px solid #f6d2cf;border-top-color:#e1251b;border-radius:50%;animation:spin .7s linear infinite;flex:none}
+.flash{animation:flashbg .75s ease}
+@keyframes flashbg{0%{box-shadow:0 0 0 3px rgba(225,37,27,.38);background-color:#fff4f3}100%{box-shadow:0 0 0 3px rgba(225,37,27,0)}}
+.ca-toast{z-index:50;bottom:76px}
+/* ===== 审核中态：按陕西 CA 已提交页面呈现 ===== */
+.ca-page.is-review .caf input{background:#f5f7fa;color:#a8abb2;border-color:#ebeef5}
+.ca-page.is-review .caf .caf-ok{display:none}
+.ca-page.is-review .ca-notice{display:none}
+.ca-page.is-review .ca-mcard{display:none}
+.ca-page.is-review .ca-orghead{display:none}
+.ca-page.is-review .ca-sum{position:sticky;top:54px;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ca-page.is-review .ca-doc-mod{display:none}
+.ca-page.is-review .ca-doc-in{filter:grayscale(.35);opacity:.92}
+.ca-page.is-review .ca-doc-empty{display:none}
+.ca-page.is-review .ca-auth-tip{display:none}
+.ca-page.is-review .ca-radio{cursor:default;color:#909399}
+.ca-page.is-review .ca-radio.on{color:#606266}
+.ca-page.is-review .ca-radio.on .rd{border-color:#e1251b}
+.ca-page.is-review .ca-method{cursor:default}
+.ca-page.is-review .ca-card{padding-top:16px}
+.ca-page.is-review .ca-sec-t{margin-bottom:10px}
+.ca-page.is-review .ca-pay-lead{color:#909399}
+.ca-page.is-review .caf>label,.ca-page.is-review .ca-row>label{color:#606266}
+.ca-page.is-review .ca-fhint,.ca-page.is-review .ca-fhint a{color:#a8abb2}
+.ca-method.mstat{margin-top:0}
+@media(max-width:760px){.ca-top{padding:0 10px}.ca-top-l{display:none}.ca-top-c{font-size:12px;justify-content:flex-start}.ca-top-r{min-width:0}.caf{flex-direction:column;align-items:flex-start;gap:4px}.caf input{width:100%}.caf>label,.ca-row>label{width:auto;padding-left:0}.caf-ok{display:none}.ca-methods{grid-template-columns:1fr}.ca-sum{flex-wrap:wrap;height:auto;padding:10px 12px}.ca-row{flex-direction:column}.ca-payb .caf input{width:100%}.ca-payinfo-h{flex-direction:column}}
+</style></head><body style="margin:0"><div class="ca-root open" style="display:block"><div style="position:static"><div class="ca-page is-review"><div class="ca-top"><div class="ca-top-l"><span class="ca-globe">🌐</span>简体中文</div><div class="ca-top-c"><span class="ca-mark">CA</span>您正在访问陕西CA数字证书办理页面</div><div class="ca-top-r"><button class="ca-btn red" onclick="caRefresh()">刷新审核结果</button><button class="ca-btn" onclick="closeCA()">退出</button></div></div><div class="ca-wrap"><div class="ca-notice"><span class="ca-warn-ic">!</span><div><b>重要提示：</b>您正在办理陕西CA数字证书。该证书用于电子签名，其电子签名与手写签名具有同等法律效力。</div></div><div class="ca-sum"><span>组织类型</span><b id="caSumOrg">企业</b><i></i><span>办理方式</span><b id="caSumMethod">经办人办理</b><button class="ca-switch" onclick="caSwitchMethod(caIsLegal()?'agent':'legal')">切换办理方式</button></div><div class="ca-card ca-mcard"><div class="ca-tabs"><span class="ca-tab on" id="caOrg0">企业</span><span class="ca-tab" id="caOrg1">个体工商户</span><span class="ca-tab" id="caOrg2">政府</span><span class="ca-tab" id="caOrg3">事业单位</span><span class="ca-tab" id="caOrg4">其他大陆组织</span><span class="ca-tab" id="caOrg5">港澳台及海外组织</span></div><div class="ca-sec-t">办理方式<span class="ca-sec-sub">选择一种方式认证成功即可</span></div><div class="ca-methods"><div class="ca-method" id="caM1" onclick="caSwitchMethod('legal')"><span class="ca-mic"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5z"/></svg></span><div><b>法定代表人本人办理</b><p>仅限法定代表人/负责人本人认证时可以使用，验证法人身份后在线确认授权书即可通过认证</p></div></div><div class="ca-method on" id="caM2" onclick="caSwitchMethod('agent')"><span class="ca-mic"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 2h4v2h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm1 2h2V3H7v1z"/></svg></span><div><b>经办人办理</b><p>需线下签署组织机构认证授权书并使用对公账户完成打款校验</p></div></div></div></div><div class="ca-card"><div class="ca-orghead"><div class="ca-sec-t">填写组织信息</div><div class="ca-row"><label><i>*</i>营业执照</label><div class="ca-fld"><div class="ca-fhint">请上传彩色原件或加盖公司公章的复印件 <a onclick="caToast('示例：清晰、四角完整、无遮挡的证照扫描件')">查看示例</a><div class="ca-fhint2">（支持JPG/JPEG/PNG/PDF格式，不超过10M）</div></div><div class="ca-upload has-file" id="caLicBox"><div class="ca-up-empty"><span>⤒</span><em>上传文件</em></div><div class="ca-up-done"><span class="fi">▤</span><b>营业执照_众畅科技有限公司.pdf</b><span class="ai-tag">AI 已带入</span></div></div></div></div></div><div class="caf filled" id="caf_name"><label><i>*</i>组织机构名称</label><input id="caF_name" readonly value="众畅科技有限公司"><span class="caf-ok">✓</span></div><div class="caf filled" id="caf_code"><label><i>*</i>统一社会信用代码</label><input id="caF_code" readonly value="91610113MA7K8X2Q3A"><span class="caf-ok">✓</span></div><div class="caf filled" id="caf_rep"><label><i>*</i>法定代表人/负责人</label><input id="caF_rep" readonly value="王建国"><span class="caf-ok">✓</span></div><div class="caf filled" id="caf_repid"><label><i>*</i>法定代表人证件号码</label><input id="caF_repid" readonly value="610113197805120013"><span class="caf-ok">✓</span></div><div class="caf filled" id="caf_agent"><label><i>*</i>经办人姓名</label><input id="caF_agent" readonly value="陈晓明"><span class="caf-ok">✓</span></div><div class="caf filled" id="caf_agentid"><label><i>*</i>经办人证件号码</label><input id="caF_agentid" readonly value="610103199205124562"><span class="caf-ok">✓</span></div></div><div class="ca-card"><div class="ca-sec-t">上传授权书</div><div class="ca-status show" id="caAuthStatus"><span class="dot"></span>审核中<small>预计 1–3 个工作日</small></div><div class="ca-row"><label><i>*</i>授权书</label><div class="ca-fld"><div class="ca-auth-tip">为确保组织真实意愿，需组织线下签署授权书，同意 <b>【陈晓明 610103********4562】</b> 的认证授权申请 <a class="ca-link" onclick="downloadLetter()">⤓ 下载授权书模版</a> <span class="ca-fhint2">（支持JPG/JPEG/PNG/PDF格式，不超过10M）</span></div><div class="ca-authbox has-doc" id="caAuthBox"><div class="ca-doc-empty"><span>⤒</span><em>上传授权书</em></div><div class="ca-doc" id="caAuthDoc"><div class="ca-doc-in"><span class="ca-doc-lines"></span><span class="ca-doc-seal"></span></div><div class="ca-doc-mod" onclick="caToast('演示环境：授权书已由 AI 预填并带入，无需修改')">修改</div></div></div></div></div></div><div class="ca-card"><div class="ca-sec-t">请选择打款方式</div><div class="ca-status show" id="caPayStatus"><span class="dot"></span>等待贵司打款<small>请按页面收款账户信息完成对公打款</small></div><div class="ca-radios"><span class="ca-radio on" id="caPayR1"><span class="rd"></span>我司向平台打款</span><span class="ca-radio" id="caPayR2"><span class="rd"></span>平台向我司打款</span></div><div class="ca-pay-body"><div class="ca-payblock show" id="caPayA"><div class="ca-payinfo"><div class="ca-payinfo-h"><span>请使用认证主体的对公账户向平台账户打款，检测到打款流水后将自动通过认证</span><span class="ca-pay-links"><a onclick="caToast('打款要求：使用认证主体对公账户转账 ¥0.01，汇款备注「组织机构授权与认证」，到账后系统自动核验（模拟）')">查看打款要求</a><a onclick="caCopyPay()">复制打款信息</a></span></div><div class="ca-dl"><div><label>账户名称：</label><b>陕西省数字证书认证中心股份有限公司</b></div><div><label>银行账号：</label><b>129912499910601</b></div><div><label>开户银行：</label><b>招行西安分行营业部</b></div><div><label>联行号：</label><b>308791011022</b></div><div><label>汇款备注：</label><b>组织机构授权与认证</b></div><div><label>汇款金额：</label><b class="amt">¥0.01</b></div></div></div></div><div class="ca-payblock" id="caPayB"><div class="ca-pay-lead">请提交组织机构的对公账户，待授权书审核通过后，平台将向该账户汇入一笔随机金额，正确回填金额即可通过认证。</div><div class="ca-payb"><div class="caf filled" id="caf_unitacc"><label>账户名</label><input class="gray" readonly value="众畅科技有限公司"></div><div class="caf filled" id="caf_bankName"><label>开户银行</label><input id="caBankName" readonly value="" placeholder="输入后选择开户行"><span class="caf-ok">✓</span></div><div class="caf filled" id="caf_bankAcc"><label>银行账号</label><input id="caBankAcc" readonly value="" placeholder="输入对公账号"><span class="caf-ok">✓</span></div></div></div></div></div></div><div class="ca-foot"><span class="ca-done-tag">✓ 已提交，等待陕西 CA 审核</span></div><aside class="ca-ai"><div class="ca-ai-h"><span class="ca-ai-ic">✦</span><b>AI 认证顾问</b><span class="ca-ai-n" id="caAiCnt">11/11</span></div><div class="ca-ai-msg" id="caAiMsg">已提交至陕西 CA，进入审核状态。审核结果返回后，AI 可解读退回原因并定位需修改的材料。</div><div class="ca-ai-steps"><div class="cast done" id="cast0"><i></i><span>选择组织类型</span></div><div class="cast done" id="cast1"><i></i><span>选择办理方式</span></div><div class="cast done" id="cast2"><i></i><span>带入已预审的营业执照</span></div><div class="cast done" id="cast3"><i></i><span>填入组织机构名称</span></div><div class="cast done" id="cast4"><i></i><span>填入统一社会信用代码</span></div><div class="cast done" id="cast5"><i></i><span>填入法定代表人/负责人</span></div><div class="cast done" id="cast6"><i></i><span>填入法定代表人证件号码</span></div><div class="cast done" id="cast7"><i></i><span>填入经办人姓名</span></div><div class="cast done" id="cast8"><i></i><span>填入经办人证件号码</span></div><div class="cast done" id="cast9"><i></i><span>上传已签章的授权书</span></div><div class="cast done" id="cast10"><i></i><span>选择打款方式并填入账户信息</span></div></div><div class="ca-ai-foot">信息来自预审结果 · 模拟陕西 CA 页面</div></aside><div class="ca-mask" id="caMask"><div class="ca-mask-in"><span class="ca-spin"></span>正在提交至陕西 CA，请稍候…</div></div></div></div></div></body></html>

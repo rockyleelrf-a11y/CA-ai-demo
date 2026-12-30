@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>让CA认证一次就过：AI认证顾问10分钟大会演示脚本</title>
+<meta name="docx-page-size" content="A4">
+<style>
+:root{
+  --color-ink:#141414;
+  --color-text:#2b2b2b;
+  --color-muted:#63686f;
+  --color-border:#d4d4d4;
+  --color-surface:#f4f4f3;
+  --color-paper:#ffffff;
+  --color-accent:#96560f;
+  --ff-heading:"Microsoft YaHei","微软雅黑",sans-serif;
+  --ff-body:"Microsoft YaHei","微软雅黑",sans-serif;
+  --ff-serif:"SimSun","宋体",serif;
+  --fs-cover-title:36pt;
+  --fs-cover-kicker:12pt;
+  --fs-cover-sub:15pt;
+  --fs-h1:18pt;
+  --fs-h2:14pt;
+  --fs-body:12pt;
+  --fs-script:13pt;
+  --fs-table:12pt;
+  --fs-footer:9pt;
+  --lh-cover-title:1.32;
+  --lh-body:1.75;
+  --lh-script:1.95;
+  --lh-table:1.55;
+  --sp-none:0;
+  --sp-cover-top:4.4cm;
+  --sp-cover-gap:0.55cm;
+  --sp-cover-meta:2.3cm;
+  --sp-p:0.5em;
+  --sp-h1-before:2.2em;
+  --sp-h1-after:0.6em;
+  --sp-h1-pad:0.3em;
+  --sp-h2-before:1.7em;
+  --sp-h2-after:0.35em;
+  --sp-label-before:1.15em;
+  --sp-label-after:0.3em;
+  --sp-note-before:0.65em;
+  --sp-note-after:0.2em;
+  --sp-cue-before:1.5em;
+  --sp-cue-after:0.25em;
+  --sp-q-before:1.05em;
+  --sp-q-after:0.2em;
+  --sp-tbl-before:0.6em;
+  --sp-tbl-after:0.95em;
+  --sp-caption:0.5em;
+  --sp-cell-y:6pt;
+  --sp-cell-x:7pt;
+  --sp-toc-title-before:0.1cm;
+  --sp-toc-title-after:0.9em;
+  --sp-toc-item:0;
+  --border-w:1px;
+  --page-content-width:16.6cm;
+}
+@page{
+  size:A4;
+  margin:2.5cm 2.2cm 2.4cm 2.2cm;
+  @bottom-center{content:counter(page);font-family:var(--ff-body);font-size:var(--fs-footer);}
+}
+@page cover{
+  margin:2.5cm 2.2cm 2.4cm 2.2cm;
+  @bottom-center{content:none;}
+}
+section[role="cover"]{page:cover;}
+body{
+  max-width:var(--page-content-width);
+  margin-left:auto;
+  margin-right:auto;
+  font-family:var(--ff-body);
+  font-size:var(--fs-body);
+  color:var(--color-text);
+  line-height:var(--lh-body);
+  background-color:var(--color-paper);
+}
+/* 封面 */
+.cover-kicker{font-family:var(--ff-heading);font-size:var(--fs-cover-kicker);font-weight:700;color:var(--color-accent);letter-spacing:0.18em;text-align:center;text-indent:0;line-height:1.4;margin-top:var(--sp-cover-top);margin-bottom:var(--sp-cover-gap);}
+.cover-title{font-family:var(--ff-heading);font-size:var(--fs-cover-title);font-weight:700;color:var(--color-ink);letter-spacing:0.02em;text-align:center;text-indent:0;line-height:var(--lh-cover-title);margin-top:var(--sp-none);margin-bottom:var(--sp-cover-gap);}
+.cover-sub{font-family:var(--ff-heading);font-size:var(--fs-cover-sub);font-weight:400;color:var(--color-text);text-align:center;text-indent:0;line-height:1.6;margin-top:var(--sp-none);margin-bottom:var(--sp-cover-meta);}
+.cover-meta{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);text-align:center;text-indent:0;line-height:2;margin-top:var(--sp-none);margin-bottom:var(--sp-none);}
+/* 目录 */
+.toc-title{font-family:var(--ff-heading);font-size:var(--fs-h1);font-weight:700;color:var(--color-ink);text-align:left;text-indent:0;line-height:1.5;margin-top:var(--sp-toc-title-before);margin-bottom:var(--sp-toc-title-after);}
+.toc-list,.toc-list ol,.toc-list ul{list-style:none;}
+.toc-list{margin-top:var(--sp-none);margin-bottom:var(--sp-none);}
+.toc-list li{font-family:var(--ff-body);font-size:var(--fs-body);line-height:1.95;color:var(--color-text);text-align:left;margin-top:var(--sp-toc-item);margin-bottom:var(--sp-toc-item);}
+.toc-list a{color:var(--color-text);text-decoration:none;}
+.toc-list ol{margin-top:var(--sp-none);margin-bottom:var(--sp-toc-title-after);}
+/* 章节标题 */
+h1{font-family:var(--ff-heading);font-size:var(--fs-h1);font-weight:700;color:var(--color-ink);line-height:1.45;text-align:left;text-indent:0;margin-top:var(--sp-h1-before);margin-bottom:var(--sp-h1-after);padding-bottom:var(--sp-h1-pad);border-bottom:var(--border-w) solid var(--color-border);}
+h2{font-family:var(--ff-heading);font-size:var(--fs-h2);font-weight:700;color:var(--color-ink);line-height:1.5;text-align:left;text-indent:0;margin-top:var(--sp-h2-before);margin-bottom:var(--sp-h2-after);}
+.first-h1{margin-top:var(--sp-none);}
+.newpage{page-break-before:always;}
+/* 正文 */
+.p{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-text);line-height:var(--lh-body);text-align:justify;text-indent:2em;margin-top:var(--sp-none);margin-bottom:var(--sp-p);}
+.label{font-family:var(--ff-heading);font-size:var(--fs-body);font-weight:700;color:var(--color-accent);letter-spacing:0.08em;line-height:1.6;text-align:left;text-indent:0;margin-top:var(--sp-label-before);margin-bottom:var(--sp-label-after);}
+ul.op{margin-top:var(--sp-none);margin-bottom:var(--sp-none);}
+ul.op li{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-text);line-height:1.72;text-align:left;margin-top:var(--sp-none);margin-bottom:0.2em;}
+.script{font-family:var(--ff-serif);font-size:var(--fs-script);color:var(--color-ink);line-height:var(--lh-script);text-align:justify;text-indent:2em;margin-top:var(--sp-none);margin-bottom:var(--sp-p);}
+.note{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);line-height:1.72;text-align:justify;text-indent:0;margin-top:var(--sp-note-before);margin-bottom:var(--sp-note-after);}
+.note strong{color:var(--color-accent);font-weight:700;}
+/* 提词版 */
+.cue{font-family:var(--ff-heading);font-size:var(--fs-body);font-weight:700;color:var(--color-accent);letter-spacing:0.06em;line-height:1.6;text-align:left;text-indent:0;margin-top:var(--sp-cue-before);margin-bottom:var(--sp-cue-after);}
+/* 问答 */
+.q{font-family:var(--ff-heading);font-size:var(--fs-body);font-weight:700;color:var(--color-ink);line-height:1.7;text-align:left;text-indent:0;margin-top:var(--sp-q-before);margin-bottom:var(--sp-q-after);}
+.q span{color:var(--color-accent);font-weight:700;}
+/* 表格 */
+table.tbl{width:100%;border-collapse:collapse;margin-top:var(--sp-tbl-before);margin-bottom:var(--sp-tbl-after);font-family:var(--ff-body);font-size:var(--fs-table);line-height:var(--lh-table);color:var(--color-text);}
+table.tbl caption{font-family:var(--ff-heading);font-size:var(--fs-table);font-weight:700;color:var(--color-ink);text-align:center;text-indent:0;line-height:1.6;caption-side:top;margin-bottom:var(--sp-caption);}
+table.tbl th{background-color:var(--color-surface);font-family:var(--ff-body);font-size:var(--fs-table);font-weight:700;color:var(--color-ink);line-height:var(--lh-table);text-align:left;text-indent:0;padding:var(--sp-cell-y) var(--sp-cell-x);border:var(--border-w) solid var(--color-border);}
+table.tbl td{font-family:var(--ff-body);font-size:var(--fs-table);color:var(--color-text);line-height:var(--lh-table);text-align:left;text-indent:0;vertical-align:top;padding:var(--sp-cell-y) var(--sp-cell-x);border:var(--border-w) solid var(--color-border);}
+table.tbl td.k{font-weight:700;color:var(--color-ink);}
+</style>
+</head>
+<body>
+
+<section role="cover">
+<p class="cover-kicker">大会演示 · 10 分钟</p>
+<p class="cover-title">让 CA 认证一次就过</p>
+<p class="cover-sub">AI 认证顾问：10 分钟大会演示脚本与口播文稿</p>
+<p class="cover-meta">演示文件　ca-ai-auth-demo-v2.html（单文件，浏览器直接打开）</p>
+<p class="cover-meta">演示形式　一人一屏，现场操作，共 7 段、2 次场景切换</p>
+<p class="cover-meta">版本日期　2026 年 12 月 21 日</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+<p class="toc-title">目录</p>
+<ol class="toc-list">
+<li><a href="#section-1">一、演示概览与准备</a>
+<ol>
+<li><a href="#sub-1-1">（一）演示定位与主线</a></li>
+<li><a href="#sub-1-2">（二）演示前检查清单</a></li>
+<li><a href="#sub-1-3">（三）演示数据与素材</a></li>
+<li><a href="#sub-1-4">（四）时间分配总览</a></li>
+</ol>
+</li>
+<li><a href="#section-2">二、逐分钟演示脚本</a>
+<ol>
+<li><a href="#sub-2-1">（一）开场（00:00–00:50）</a></li>
+<li><a href="#sub-2-2">（二）方式推荐（00:50–02:25）</a></li>
+<li><a href="#sub-2-3">（三）材料预审（02:25–05:15）</a></li>
+<li><a href="#sub-2-4">（四）带入 CA（05:15–07:20）</a></li>
+<li><a href="#sub-2-5">（五）AI 小助手（07:20–08:10）</a></li>
+<li><a href="#sub-2-6">（六）切换场景（08:10–09:15）</a></li>
+<li><a href="#sub-2-7">（七）收尾（09:15–10:00）</a></li>
+</ol>
+</li>
+<li><a href="#section-3">三、完整口播文稿</a></li>
+<li><a href="#section-4">四、现场问答预案</a></li>
+<li><a href="#section-5">五、演示风险与兜底</a></li>
+</ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1 id="section-1" class="first-h1">一、演示概览与准备</h1>
+
+<h2 id="sub-1-1">（一）演示定位与主线</h2>
+<p class="p">这是一场面向大会观众的 10 分钟现场演示，演示对象是 Demo 文件 ca-ai-auth-demo-v2.html（单文件、离线可用，用 Chrome 或 Edge 直接打开）。演示场景：经办人陈晓明为「众畅科技有限公司」向陕西CA 申请高等级法人单位证书。现场只有一位讲述者和一块屏幕，所有页面切换由讲述者本人完成。</p>
+<p class="p">全片不解释模型与架构，只回答一个问题：办一张 CA 证书，AI 具体替用户做了什么，又有哪些事坚决不做。主线分三层，逐段脚本与收尾都围绕它展开：</p>
+<ul class="op">
+<li><b>会判断</b>：先查登记、再比身份、后配规则，推荐路径带依据；</li>
+<li><b>会取数</b>：OA 里有的自动带入，OA 里没有的高亮说明并预填；</li>
+<li><b>有边界</b>：不猜注册代码、不代签章、不越过 CA 审核。</li>
+</ul>
+<p class="p">对应到台上：「会判断」集中在方式推荐页的三条工具调用；「会取数」集中在材料预审页顶部的 OA 统一入口与授权书预填；「有边界」由 CA 页的只读带入，以及境外场景那行黄色提示来体现。抽屉页脚写明「AI 判断基于公开登记信息与 CA 规则库，仅供参考，最终以 CA 审核结果为准」，现场被追问真实性时，按第四节第 8 题的口径回答。</p>
+
+<h2 id="sub-1-2">（二）演示前检查清单</h2>
+<p class="p">建议提前 30 分钟按表 1 过一遍。全部完成后不要再打开其他标签页，也不要在排练后忘记复位。</p>
+<table class="tbl">
+<caption>表 1　演示前检查清单</caption>
+<colgroup><col style="width:16%"><col style="width:52%"><col style="width:32%"></colgroup>
+<thead><tr><th>检查项</th><th>具体动作</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="k">打开演示文件</td><td>用 Chrome 或 Edge 打开 ca-ai-auth-demo-v2.html，按 F11 全屏</td><td>单文件离线运行，不依赖网络</td></tr>
+<tr><td class="k">复位到初始画面</td><td>刷新页面；「演示场景」选「经办人办理」；证书服务选中「陕西CA」；确认 AI 抽屉与聊天窗均已关闭</td><td>每次排练结束都要复位</td></tr>
+<tr><td class="k">准备上传文件</td><td>在桌面放 1 个任意 PDF 或图片，命名为「授权书-已签章.pdf」；若演示境外场景，再放 1 个「注册证书.pdf」</td><td>Demo 只判断是否已选择文件，不解析真实内容</td></tr>
+<tr><td class="k">清理干扰</td><td>关闭浏览器下载栏、系统通知与其他标签页；确认投屏为 1920×1080 或 1440×900，页面缩放 100%</td><td>演示全程无音效，不需要开声音</td></tr>
+<tr><td class="k">计时准备</td><td>手机或提词器开 10 分钟倒计时，记住四个节点：02:25、05:15、07:20、08:10</td><td>超时后的删减顺序见表 4 第 3 行</td></tr>
+</tbody>
+</table>
+
+<h2 id="sub-1-3">（三）演示数据与素材</h2>
+<p class="p">演示中出现的单位、人名、证件号、账号均为虚构或模拟，取值见表 2（即页面默认展示的那一套）。如观众询问，直接说明是演示数据，不要延伸成真实客户案例。</p>
+<table class="tbl">
+<caption>表 2　演示数据与素材</caption>
+<colgroup><col style="width:18%"><col style="width:50%"><col style="width:32%"></colgroup>
+<thead><tr><th>项目</th><th>演示取值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="k">申请单位</td><td>众畅科技有限公司；统一社会信用代码 91610113MA7K8X2Q3A；中国大陆企业；营业执照有效期至 2036-05-18</td><td>虚构；在「公开登记」工具调用中返回</td></tr>
+<tr><td class="k">法定代表人</td><td>王建国；总经办 · 法定代表人；手机 13800138000；证件号 610113197805120013</td><td>虚构；OA 组织架构记录，页面脱敏展示</td></tr>
+<tr><td class="k">操作人 / 经办人</td><td>陈晓明；证件号 610103199205124562</td><td>虚构；当前系统实名信息，自动带入授权书与 CA 页面</td></tr>
+<tr><td class="k">公司对公账户</td><td>众畅科技有限公司；招商银行股份有限公司西安分行营业部；账号 129912345678901</td><td>虚构；OA 财务主数据，仅在「CA 向公司打款」时用到</td></tr>
+<tr><td class="k">陕西CA 收款账户</td><td>陕西省数字证书认证中心股份有限公司；招行西安分行营业部；账号 129912499910601；联行号 308791011022；备注「组织机构授权与认证」；金额 ¥0.01</td><td>模拟；「公司向 CA 打款」时在 CA 页展示，无需填写附言</td></tr>
+<tr><td class="k">境外主体</td><td>Northstar Pacific Holdings Ltd.；经办人 Emily Chen；注册号 NP-2019-004582</td><td>虚构；只展示推荐页，不进入材料上传</td></tr>
+</tbody>
+</table>
+
+<h2 id="sub-1-4">（四）时间分配总览</h2>
+<p class="p">全程按 10 分钟整排（表 3）。建议只排 9 分 30 秒的内容，留 30 秒缓冲。每个环节的逐字稿与操作细节见第二节。</p>
+<table class="tbl">
+<caption>表 3　10 分钟时间轴</caption>
+<colgroup><col style="width:14%"><col style="width:13%"><col style="width:40%"><col style="width:33%"></colgroup>
+<thead><tr><th>时间</th><th>环节</th><th>画面与关键动作</th><th>要让观众记住的一句话</th></tr></thead>
+<tbody>
+<tr><td class="k">00:00–00:50</td><td>开场</td><td>全屏停在「证书服务」页，不操作</td><td>办一张证书，用户先要闯三关：看不懂规则、备不齐材料、去 CA 再填一遍</td></tr>
+<tr><td class="k">00:50–02:25</td><td>方式推荐</td><td>点「✦ AI认证顾问」；看 3 条工具调用；读推荐卡与对比表；点「不方便，继续由我办理」</td><td>AI 先查、再比、后推荐，走哪条路由人定</td></tr>
+<tr><td class="k">02:25–05:15</td><td>材料预审</td><td>点「✦ 从 OA 获取已有信息」；「✦ AI 预填授权书」→「⤓ 下载授权书 PDF」→ 上传；看打款安排与自检；点「带入信息并前往 CA」</td><td>OA 里有的自动取，没有的高亮说清楚，授权书替你填好</td></tr>
+<tr><td class="k">05:15–07:20</td><td>带入 CA</td><td>观察一键填入 11 项、自动提交、进入审核状态；点「退出」</td><td>用户在 CA 页面一个字都不用填，信息全部来自预审</td></tr>
+<tr><td class="k">07:20–08:10</td><td>AI 小助手</td><td>点「有疑问？问 AI 小助手」→ 点「为什么要CA认证」</td><td>连「为什么要办」也有法条依据</td></tr>
+<tr><td class="k">08:10–09:15</td><td>切换场景</td><td>关闭抽屉；场景切「法定代表人本人」，再切「境外单位」</td><td>规则变了建议跟着变；查不到就明说，不猜</td></tr>
+<tr><td class="k">09:15–10:00</td><td>收尾</td><td>停在当前页口播收尾，不再操作</td><td>会判断、会取数、有边界</td></tr>
+</tbody>
+</table>
+
+<h1 id="section-2">二、逐分钟演示脚本</h1>
+<p class="p">每段分三块：「画面与操作」是手要做的动作，「口播文稿」是可以逐字照读的话，「提示」是控场要点。口播全文另见第三节，可单独打印为提词稿。所有页面文案与按钮名称以 Demo 实际显示为准，引号内文字即按钮文字。</p>
+
+<h2 id="sub-2-1">（一）开场（00:00–00:50）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>全屏停在「身份认证与证书申请」页，「证书服务」默认选中「陕西CA」，不做任何点击。</li>
+<li>鼠标可轻放在「陕西CA」卡片上，把观众的视线带到办理入口。</li>
+<li>本段不切换页面、不开抽屉，口播结束直接进入下一段。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">各位来宾，大家好。今天这十分钟，我想先请大家回忆一个场景。</p>
+<p class="script">你急着要签一份电子合同，平台告诉你，得先办一张 CA 数字证书。于是你打开另一个网站，看到一堆没听过的词：法人证书、高等级、授权委托书、对公打款、双录。你不知道自己该走哪条路，不知道材料要准备几份，更不知道哪一项填错会被退回来。</p>
+<p class="script">今天我不讲概念，只演示一件事：让 AI 把这段路走完——每一步都看得见、改得动、有依据。</p>
+<p class="note"><strong>提示｜</strong>开场不要先报产品名和团队，先把「三关」讲出来；五个陌生词逐个念清楚，语速比平时慢一档。</p>
+
+<h2 id="sub-2-2">（二）方式推荐（00:50–02:25）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>说到「我们点开『AI 认证顾问』」时，点卡片上的「✦ AI认证顾问」。</li>
+<li>工具卡依次执行「查询单位公开登记信息」「核对申请人与法定代表人」「匹配陕西CA高等级认证要求」，约 3 秒后自动出结果。</li>
+<li>指单位信息卡：「法定代表人」行标「与操作人不一致」，「当前操作人」行标「需邀请法人或走经办人」。</li>
+<li>指「AI 推荐及依据」与两列对比表，再点第二张选择卡的「不方便，继续由我办理」。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">我们点开「AI 认证顾问」。请注意，AI 没有先弹一张表让我填，而是先做了三件事：查这家单位的公开登记信息，拿到统一社会信用代码和法定代表人；把当前操作人陈晓明，和登记的法定代表人王建国做比对——不一致；再去匹配陕西CA 高等级证书的办理规则。</p>
+<p class="script">页面里有一个细节：「与操作人不一致」只标在法定代表人这一行。它回答的是操作人是不是法定代表人，不是说单位信息填错了。</p>
+<p class="script">几秒钟，结论出来了。您不是法定代表人，不能按法人本人办理。陕西CA 给了两条路：邀请法定代表人本人配合，大约 20 分钟，不需要授权书，也不需要打款；或者由经办人办理，需要授权书、需要对公打款，周期 1 到 3 个工作日。</p>
+<p class="script">AI 推荐第一条，并把两条路的差别列成一张表：要不要法人在线、准备什么材料、要不要打款、大概多久。选哪一条，您来定。</p>
+<p class="script">今天为了把最复杂的流程讲透，我们走第二条——点「不方便，继续由我办理」。</p>
+<p class="note"><strong>提示｜</strong>工具卡逐条出现时不要抢话，让观众自己看清工具名；时间紧时，对比表只读「对公打款」「预计用时」两行。</p>
+
+<h2 id="sub-2-3">（三）材料预审（02:25–05:15）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>进入「经办人办理」预审页。指顶部「AI 自动获取已有认证材料」卡片两栏：可自动获取 2 项，需自行准备 1 项。</li>
+<li>点「✦ 从 OA 获取已有信息」，4 条工具依次执行，约 4 秒：连接 OA 开放能力、调取营业执照、调取法定代表人档案、匹配本次认证所需材料。</li>
+<li>指结果：营业执照标「✓ 已由 OA 获取」；法定代表人证件号码已带入且只读；授权委托书整组黄色高亮「需您自行准备」，卡片底部列出「以下材料 OA 中没有」。</li>
+<li>点「✦ AI 预填授权书」展开预览，再点「⤓ 下载授权书 PDF」；随后点「上传已签章授权书」，在文件框选中桌面的「授权书-已签章.pdf」。</li>
+<li>约 1 秒后预审完成，指四项检查与「✓ 已预审通过」；指「对公打款安排」里「无需填写附言」的提示，以及底部「AI 进入 CA 前自检」。</li>
+<li>点底部「带入信息并前往 CA」。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">进入第二步，准备材料。这一页顶部的卡片，是我在整个流程里做的一个统一设计：所有认证材料，先让 AI 去 OA 里找；找得到的自动带入，找不到的，高亮告诉您自己准备。</p>
+<p class="script">左边这一栏写着 OA 能自动获取的两项：营业执照，和法定代表人的姓名、证件号、手机号；右边写着需要您自己准备的一项：授权委托书。</p>
+<p class="script">我点「从 OA 获取已有信息」。AI 先连接 OA 的开放能力，再依次调取证照库、组织架构和材料匹配。营业执照拿到了，文件名和有效期直接带到页面上；法定代表人的档案也拿到了——王建国，总经办，手机号和证件号脱敏展示。整张卡片上，只有授权委托书还亮着黄标。因为它要法定代表人签字、加盖公章，OA 里没有签章原件。这一点，AI 不装懂。</p>
+<p class="script">那怎么办？点「AI 预填授权书」。单位全称、法定代表人姓名和证件号已经填好；经办人是陈晓明，证件号由当前系统的实名信息自动带入，不需要您手输。您要做的只有三件事：下载这份 PDF，打印，签字盖章，再传回来。</p>
+<p class="script">上传之后，AI 逐项预审：要素是否完整，签字和公章是否清晰，信息和登记是否一致，是不是在落款日起 90 天内。四项全过。</p>
+<p class="script">往下看打款安排。公司向 CA 打款，这里我特意去掉了一个字段——附言。因为陕西CA 页面已经规定了固定的汇款备注和金额，用户按页面打款就行，不用自己编一句附言。如果换成 CA 向公司打款，公司的对公账户，也能从 OA 的财务主数据一键带入。</p>
+<p class="script">全部就绪。提交前，AI 还做了一次自检，把可能被退回的风险逐条列出来。确认没问题，点「带入信息并前往 CA」。</p>
+<p class="note"><strong>提示｜</strong>文件选择框弹出后动作要快，文件已放在桌面第一行；授权书 PDF 会真实下载，提前关闭下载栏即可。若误传了别的文件，第一次会显示「预审未通过」并给出修改建议——顺势说明 AI 会逐项指出缺什么，按建议重新上传即通过。</p>
+
+<h2 id="sub-2-4">（四）带入 CA（05:15–07:20）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>点击后全屏进入模拟的陕西CA 办理页面，右侧「AI 认证顾问」面板从 0/11 开始逐项打勾，约 8–10 秒完成；期间不做任何点击。</li>
+<li>完成后面板提示「11 项信息已全部填入，与预审结果一致，AI 即将自动提交审核…」，随后出现提交遮罩并进入审核状态。</li>
+<li>在审核状态停留 2–3 秒：授权书「审核中 · 预计 1–3 个工作日」、打款「等待贵司打款」、底部「✓ 已提交，等待陕西 CA 审核」，顶部按钮变为「刷新审核结果」「退出」。</li>
+<li>点右上角「退出」，回到预审页。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">接下来这一屏，是做电子签的同事最熟悉、也最头疼的一屏：陕西CA 的数字证书办理页面。</p>
+<p class="script">过去，用户要拿着刚才那些材料，到这里重新选组织类型、选办理方式，上传执照，再把单位名称、信用代码、法定代表人、经办人、证件号一个一个字敲进去。</p>
+<p class="script">现在请看右边。AI 把预审通过的信息一项一项写进去：组织类型、办理方式——注意，它选中的是「经办人办理」，和前面预审的路径完全一致；营业执照带入了；然后是六个字段，一个字一个字地敲进去；授权书带上了；最后是打款方式，选中「我司向平台打款」，页面直接给出对公收款账户和金额。一共 11 项，全部来自预审结果。</p>
+<p class="script">写完，AI 自动提交。页面进入审核状态：授权书「审核中」，预计 1 到 3 个工作日；打款「等待贵司打款」。整个过程不到十秒。</p>
+<p class="script">到这儿，用户在这个 CA 页面上一共打了几个字？零个。</p>
+<p class="note"><strong>提示｜</strong>填入与提交的十秒内鼠标离开页面，不要点「切换办理方式」；误点后等它重新跑完即可。审核结果不会返回真实数据，被问到就说「审核由 CA 返回，演示环境不模拟」。</p>
+
+<h2 id="sub-2-5">（五）AI 小助手（07:20–08:10）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>回到预审页后，点右下角「有疑问？问 AI 小助手」，弹出小窗。</li>
+<li>指快捷问题第一行最前面的两个：「介绍下陕西CA」「为什么要CA认证」。</li>
+<li>点「为什么要CA认证」，展示「结论 + 三条依据 + 法条出处」的回答；时间允许再点「介绍下陕西CA」。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">演示到这儿，可能有人会问一个更基本的问题：为什么要这么麻烦？我为什么非得办这张证书？</p>
+<p class="script">这个问题的答案，我们也放进了 AI 小助手。点右下角，快捷问题最前面两个：「介绍下陕西CA」「为什么要CA认证」。我们点第二个——它先给一句话：经过合规 CA 认证，电子签名才能和手写签名、盖章具有同等法律效力；再展开《电子签名法》第十三条、第十四条和第十六条：签名数据归你专有，签署时由你控制，签完改不了；需要第三方认证的，由依法设立的 CA 提供认证服务。</p>
+<p class="script">陕西CA 是谁？点第一个问题，成立时间、许可证和行业地位都有。</p>
+<p class="note"><strong>提示｜</strong>回答较长，只念第一句结论和三个法条序号，其余留给观众看；点完后不要立刻关窗，停两秒。</p>
+
+<h2 id="sub-2-6">（六）切换场景（08:10–09:15）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>点抽屉右上角「×」关闭，在顶部「演示场景」下拉选择「演示场景：法定代表人本人」。</li>
+<li>再点陕西CA 卡片上的「✦ AI认证顾问」，等 3 条工具跑完；指推荐卡变为「法定代表人本人办理」，对比表写明无需授权书、无需对公打款、约 15 分钟。</li>
+<li>点「×」关闭，下拉切到「演示场景：境外单位」，再点「✦ AI认证顾问」。</li>
+<li>指黄色提示「未查询到单位注册代码……系统不会代填或推测该信息」，以及唯一一张「境外单位经办人办理 · 当前唯一适用」卡片。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">最后，我们换两个身份。</p>
+<p class="script">切到「法定代表人本人」。同样三下点击，这一次的核对结果是「一致」。推荐立刻变了：法定代表人本人办理，不需要授权书，不需要对公打款，最快 15 分钟。</p>
+<p class="script">再切到「境外单位」。公开登记库查不到它的注册代码。请看这行黄字：系统不会代填，也不会推测这个信息。三项材料全部标成「需您自行准备」，只给一条路径——经办人办理。</p>
+<p class="script">这是我想强调的另一半：AI 不是什么都敢填，它知道哪里该停下来。</p>
+<p class="note"><strong>提示｜</strong>切换场景会重置已获取的材料，本段只看推荐页，不必再点「从 OA 获取已有信息」；两段都等工具跑完再开口，避免话赶画面。</p>
+
+<h2 id="sub-2-7">（七）收尾（09:15–10:00）</h2>
+<p class="label">画面与操作</p>
+<ul class="op">
+<li>停在境外单位推荐页，不再操作；如需回到主场景，点「×」后把下拉切回「经办人办理」。</li>
+<li>最后一句说完停 2 秒，再向观众致谢。</li>
+</ul>
+<p class="label">口播文稿</p>
+<p class="script">十分钟很短。我希望大家带走的不是某一张页面，而是三件事。</p>
+<p class="script">第一，AI 先把规则讲清楚：查登记、比身份、配规则，再给建议；每个判断，点开工具调用都能看到依据。</p>
+<p class="script">第二，AI 把跨系统的数据带过来：OA 里有的自动取，没有的明确说没有；授权书帮你预填，签章留给单位自己。</p>
+<p class="script">第三，AI 把活干到最后一米：预审过的信息原样写进 CA 页面、提交、进入审核；不编数字，也不越过 CA 审核。</p>
+<p class="script">让规则透明，让重复的填写交给 AI。谢谢大家。</p>
+<p class="note"><strong>提示｜</strong>收尾不要复述功能清单；三段「第一、第二、第三」各只讲一句，节奏放慢，最后一句看观众、不看屏幕。</p>
+
+<h1 id="section-3" class="newpage">三、完整口播文稿</h1>
+<p class="p">以下为口播全文，与第二节各段文稿逐字一致，可直接打印为提词稿。行首的时间与场景提示不需要念出。</p>
+
+<p class="cue">00:00　开场</p>
+<p class="script">各位来宾，大家好。今天这十分钟，我想先请大家回忆一个场景。</p>
+<p class="script">你急着要签一份电子合同，平台告诉你，得先办一张 CA 数字证书。于是你打开另一个网站，看到一堆没听过的词：法人证书、高等级、授权委托书、对公打款、双录。你不知道自己该走哪条路，不知道材料要准备几份，更不知道哪一项填错会被退回来。</p>
+<p class="script">今天我不讲概念，只演示一件事：让 AI 把这段路走完——每一步都看得见、改得动、有依据。</p>
+
+<p class="cue">00:50　方式推荐（画面：点「✦ AI认证顾问」，看 3 条工具调用）</p>
+<p class="script">我们点开「AI 认证顾问」。请注意，AI 没有先弹一张表让我填，而是先做了三件事：查这家单位的公开登记信息，拿到统一社会信用代码和法定代表人；把当前操作人陈晓明，和登记的法定代表人王建国做比对——不一致；再去匹配陕西CA 高等级证书的办理规则。</p>
+<p class="script">页面里有一个细节：「与操作人不一致」只标在法定代表人这一行。它回答的是操作人是不是法定代表人，不是说单位信息填错了。</p>
+<p class="script">几秒钟，结论出来了。您不是法定代表人，不能按法人本人办理。陕西CA 给了两条路：邀请法定代表人本人配合，大约 20 分钟，不需要授权书，也不需要打款；或者由经办人办理，需要授权书、需要对公打款，周期 1 到 3 个工作日。</p>
+<p class="script">AI 推荐第一条，并把两条路的差别列成一张表：要不要法人在线、准备什么材料、要不要打款、大概多久。选哪一条，您来定。</p>
+<p class="script">今天为了把最复杂的流程讲透，我们走第二条——点「不方便，继续由我办理」。</p>
+
+<p class="cue">02:25　材料预审（画面：「✦ 从 OA 获取已有信息」→ 授权书预填、下载、上传）</p>
+<p class="script">进入第二步，准备材料。这一页顶部的卡片，是我在整个流程里做的一个统一设计：所有认证材料，先让 AI 去 OA 里找；找得到的自动带入，找不到的，高亮告诉您自己准备。</p>
+<p class="script">左边这一栏写着 OA 能自动获取的两项：营业执照，和法定代表人的姓名、证件号、手机号；右边写着需要您自己准备的一项：授权委托书。</p>
+<p class="script">我点「从 OA 获取已有信息」。AI 先连接 OA 的开放能力，再依次调取证照库、组织架构和材料匹配。营业执照拿到了，文件名和有效期直接带到页面上；法定代表人的档案也拿到了——王建国，总经办，手机号和证件号脱敏展示。整张卡片上，只有授权委托书还亮着黄标。因为它要法定代表人签字、加盖公章，OA 里没有签章原件。这一点，AI 不装懂。</p>
+<p class="script">那怎么办？点「AI 预填授权书」。单位全称、法定代表人姓名和证件号已经填好；经办人是陈晓明，证件号由当前系统的实名信息自动带入，不需要您手输。您要做的只有三件事：下载这份 PDF，打印，签字盖章，再传回来。</p>
+<p class="script">上传之后，AI 逐项预审：要素是否完整，签字和公章是否清晰，信息和登记是否一致，是不是在落款日起 90 天内。四项全过。</p>
+<p class="script">往下看打款安排。公司向 CA 打款，这里我特意去掉了一个字段——附言。因为陕西CA 页面已经规定了固定的汇款备注和金额，用户按页面打款就行，不用自己编一句附言。如果换成 CA 向公司打款，公司的对公账户，也能从 OA 的财务主数据一键带入。</p>
+<p class="script">全部就绪。提交前，AI 还做了一次自检，把可能被退回的风险逐条列出来。确认没问题，点「带入信息并前往 CA」。</p>
+
+<p class="cue">05:15　带入 CA（画面：点击「带入信息并前往 CA」，手离开鼠标约 10 秒）</p>
+<p class="script">接下来这一屏，是做电子签的同事最熟悉、也最头疼的一屏：陕西CA 的数字证书办理页面。</p>
+<p class="script">过去，用户要拿着刚才那些材料，到这里重新选组织类型、选办理方式，上传执照，再把单位名称、信用代码、法定代表人、经办人、证件号一个一个字敲进去。</p>
+<p class="script">现在请看右边。AI 把预审通过的信息一项一项写进去：组织类型、办理方式——注意，它选中的是「经办人办理」，和前面预审的路径完全一致；营业执照带入了；然后是六个字段，一个字一个字地敲进去；授权书带上了；最后是打款方式，选中「我司向平台打款」，页面直接给出对公收款账户和金额。一共 11 项，全部来自预审结果。</p>
+<p class="script">写完，AI 自动提交。页面进入审核状态：授权书「审核中」，预计 1 到 3 个工作日；打款「等待贵司打款」。整个过程不到十秒。</p>
+<p class="script">到这儿，用户在这个 CA 页面上一共打了几个字？零个。</p>
+
+<p class="cue">07:20　AI 小助手（画面：点「有疑问？问 AI 小助手」→「为什么要CA认证」）</p>
+<p class="script">演示到这儿，可能有人会问一个更基本的问题：为什么要这么麻烦？我为什么非得办这张证书？</p>
+<p class="script">这个问题的答案，我们也放进了 AI 小助手。点右下角，快捷问题最前面两个：「介绍下陕西CA」「为什么要CA认证」。我们点第二个——它先给一句话：经过合规 CA 认证，电子签名才能和手写签名、盖章具有同等法律效力；再展开《电子签名法》第十三条、第十四条和第十六条：签名数据归你专有，签署时由你控制，签完改不了；需要第三方认证的，由依法设立的 CA 提供认证服务。</p>
+<p class="script">陕西CA 是谁？点第一个问题，成立时间、许可证和行业地位都有。</p>
+
+<p class="cue">08:10　切换场景（画面：演示场景依次切到「法定代表人本人」「境外单位」）</p>
+<p class="script">最后，我们换两个身份。</p>
+<p class="script">切到「法定代表人本人」。同样三下点击，这一次的核对结果是「一致」。推荐立刻变了：法定代表人本人办理，不需要授权书，不需要对公打款，最快 15 分钟。</p>
+<p class="script">再切到「境外单位」。公开登记库查不到它的注册代码。请看这行黄字：系统不会代填，也不会推测这个信息。三项材料全部标成「需您自行准备」，只给一条路径——经办人办理。</p>
+<p class="script">这是我想强调的另一半：AI 不是什么都敢填，它知道哪里该停下来。</p>
+
+<p class="cue">09:15　收尾（画面：停在当前页，不再操作）</p>
+<p class="script">十分钟很短。我希望大家带走的不是某一张页面，而是三件事。</p>
+<p class="script">第一，AI 先把规则讲清楚：查登记、比身份、配规则，再给建议；每个判断，点开工具调用都能看到依据。</p>
+<p class="script">第二，AI 把跨系统的数据带过来：OA 里有的自动取，没有的明确说没有；授权书帮你预填，签章留给单位自己。</p>
+<p class="script">第三，AI 把活干到最后一米：预审过的信息原样写进 CA 页面、提交、进入审核；不编数字，也不越过 CA 审核。</p>
+<p class="script">让规则透明，让重复的填写交给 AI。谢谢大家。</p>
+
+<h1 id="section-4">四、现场问答预案</h1>
+<p class="p">以下 8 个问题按被问到的概率排序。现场只答要点，单题不超过三句，把时间留给演示；如果是在演示中途被追问，先用一句话接住，再回到当前页面。</p>
+
+<p class="q"><span>Q1　</span>这跟把表单自动填好，有什么区别？AI 的价值在哪？</p>
+<p class="p">自动填表的前提，是用户已经知道自己该走哪条路、材料也准备对了；而退回大多出在选错路径、授权书不是官方模板或缺少要素。Demo 里 AI 先查登记和规则给出路径，跨 OA 取数并核对，进 CA 前再做一次自检，到最后一步才表现为「帮你填表」。填表是最显眼的一段，也是最便宜的一段。</p>
+
+<p class="q"><span>Q2　</span>这些数据从哪来？把公司信息交给 AI 和 CA，安全吗？</p>
+<p class="p">演示里信息有三类来源：公开登记信息、当前系统实名信息、OA 经授权调取的证照与档案。手机号、证件号、银行账号在页面上都是脱敏展示，只把本次认证需要、且预审过的信息写入 CA 页面。真实上线要按最小必要和用户授权来做；这个 Demo 没有连接任何真实系统。</p>
+
+<p class="q"><span>Q3　</span>AI 填错了谁负责？用户还能改吗？</p>
+<p class="p">所有字段都在页面上可见、可核对；预审阶段可以随时返回修改，进入 CA 页后、提交前也可以保存草稿。AI 只使用已预审的信息，拿不到的不推测，比如境外注册代码明确不代填。正式产品会保留提交前的最终确认，审核结果以 CA 为准。</p>
+
+<p class="q"><span>Q4　</span>授权书为什么还要线下签字盖章？AI 不能直接盖电子章吗？</p>
+<p class="p">授权书用来证明单位的真实意愿，CA 明确要求线下签署盖章的扫描件，这是规则，不是技术限制。AI 能做的是按官方模板把内容填好、把经办人证件号自动带入，省掉手写和填错；签字盖章这一步必须由单位自己完成。代盖电子章既不合规，也会让证书失去证明力。</p>
+
+<p class="q"><span>Q5　</span>为什么不把 CA 的页面直接替代掉？</p>
+<p class="p">CA 页面是 CA 机构的受理入口，规则、审核和法律责任都在 CA 一侧。平台的定位是把用户送到门口，并且把该准备的准备好、该填的填对。演示里保留完整的 CA 页面，就是尊重这条边界。</p>
+
+<p class="q"><span>Q6　</span>每家公司都有 OA 吗？OA 里没有的材料怎么办？</p>
+<p class="p">演示的是统一逻辑：先查 OA 里的证照、组织架构、财务主数据，查到的自动带入，查不到或没有原件的（比如签章授权书）高亮提示用户自行准备。不同企业的系统不一样，落地时接对应的 MCP、Skill 或接口即可；Demo 中的工具调用是模拟过程。</p>
+
+<p class="q"><span>Q7　</span>只能办陕西CA 吗？其他 CA 能不能接？</p>
+<p class="p">目前完整配置了陕西CA 高等级证书的规则；选上海CA、亚数CA 时会提示「认证规则待配置」。产品上把不同 CA 的规则做成可配置的规则库，接一家新 CA 主要是补规则和页面字段映射。</p>
+
+<p class="q"><span>Q8　</span>这是真实产品还是概念演示？</p>
+<p class="p">是交互演示原型。公开登记、OA 取数、CA 审核都是模拟的，审核状态不会返回真实结果。它的用途是和业务、技术、客户对齐体验与流程；真正落地要逐项接真实系统，并经过合规评审。</p>
+
+<h1 id="section-5">五、演示风险与兜底</h1>
+<p class="p">表 4 列出这台机器上最可能出问题的六种情况。共同原则：不解释、不重启，先让画面自己走完；确实走不下去，就用口播盖过去。</p>
+<table class="tbl">
+<caption>表 4　现场风险与处理</caption>
+<colgroup><col style="width:18%"><col style="width:20%"><col style="width:40%"><col style="width:22%"></colgroup>
+<thead><tr><th>可能的情况</th><th>现场迹象</th><th>处理动作</th><th>预防</th></tr></thead>
+<tbody>
+<tr><td class="k">工具调用没跑完就继续</td><td>结果页迟迟不出，停在工具卡片</td><td>等 2–3 秒，结果会自动出现；不要重复点「AI认证顾问」</td><td>每段只点一次，点完手离开鼠标</td></tr>
+<tr><td class="k">文件框里找不到文件</td><td>系统文件框停留超过 5 秒</td><td>在文件名框输入「授权书-已签章.pdf」回车；仍找不到就跳过上传，改讲四项预审标准</td><td>文件放桌面第一行；提前关闭下载栏</td></tr>
+<tr><td class="k">前两段讲多了、计时落后</td><td>02:25 或 05:15 节点已落后 20 秒以上</td><td>按序删：对比表只读一行；不讲「CA 向公司打款」；小助手只点不念；境外只说黄字那一句</td><td>只排 9 分 30 秒内容，留 30 秒缓冲</td></tr>
+<tr><td class="k">被观众打断问「是真的吗」</td><td>中途举手或喊话</td><td>一句话回应「这是交互原型，公开登记、OA、CA 页面都是模拟的」，随即回到当前页面</td><td>首次被问到时说明一次即可</td></tr>
+<tr><td class="k">误点「切换办理方式」</td><td>CA 页重新播放填入动画</td><td>不用处理，等它重跑完；提交前切换只会重新带入，不会报错</td><td>填入的十秒内鼠标离开页面</td></tr>
+<tr><td class="k">误点「刷新审核结果」</td><td>弹出「演示环境不返回真实审核结果」</td><td>顺势说「审核结果由 CA 返回，演示环境不模拟」，停两秒再退出</td><td>无需预防，这本身是演示边界</td></tr>
+</tbody>
+</table>
+
+</section>
+</body>
+</html>

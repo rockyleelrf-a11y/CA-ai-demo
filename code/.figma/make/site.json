@@ -1,0 +1,10 @@
+{
+  "description": "为用户提供界面统一、交互清晰流畅的 AI 风格体验，让现有演示流程更直观、精致且易于使用。",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
